@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#151513">
   <meta name="description" content="Explore the RetroComp collection of vintage computers, game consoles, modern recreations, accessories and game cartridges.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/cabinet.jpg" as="image">
+  <link rel="preload" href="./assets/cabinet-shelves.jpg" as="image">
   <link rel="preload" href="./assets/type/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <title>The Retro Cabinet · RetroComp</title>
@@ -38,12 +38,7 @@
       <p class="intro-copy" data-ui="introduction">A personal collection of home computers, game consoles and their modern revivals.</p>
       <a class="index-button" href="#index"><svg class="icon"><use href="#list"/></svg><span data-ui="indexBtn">Collection catalog</span><svg class="icon"><use href="#arrow"/></svg></a>
     </div>
-    <div class="scene-window">
-      <div class="artboard">
-        <img class="cabinet-art" src="./assets/cabinet.jpg" width="1672" height="941" alt="Concept rendering of a black two-column cabinet with seven retro computing objects on warmly lit shelves." fetchpriority="high">
-        <div id="objects"></div>
-      </div>
-    </div>
+    <ul id="objects" aria-label="Interactive collection cabinet"></ul>
   </main>
   <footer class="caption-bar">
     <p class="caption"><span class="figure" data-ui="figure">Fig. 01</span><span class="caption-line"></span><span data-ui="caption">Proposed cabinet layout</span></p>

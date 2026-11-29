@@ -6,10 +6,10 @@ const ui = {
     systems: 'Systems', accessories: 'Accessories and cartridges', system: 'System',
     indexBtn: 'Collection catalog', figure: 'Fig. 01', caption: 'Proposed cabinet layout',
     hint: 'Select an object to explore', markers: 'Markers', close: 'Close',
-    object: 'Object', objects: 'objects', note: 'Collection note', detail: 'Detail from the cabinet concept',
-    previous: 'Previous', next: 'Next', reference: 'Model history', cabinetAlt: 'Concept rendering of a black two-column cabinet with seven retro computing objects on warmly lit shelves.',
+    object: 'Object', objects: 'objects', note: 'Collection note', detail: 'AI-generated cabinet illustration',
+    previous: 'Previous', next: 'Next', reference: 'Model history', cabinetLabel: 'Interactive collection cabinet',
     indexLabel: 'Exhibition catalogue', aboutLabel: 'Exhibition notes', aboutTitle: 'About the cabinet',
-    about: 'RetroComp brings a personal collection of computers, consoles and accessories together in a planned black IKEA TROFAST display. The AI-generated cabinet study sketches one possible arrangement of seven objects from the collection. The catalog includes the full collection.',
+    about: 'RetroComp brings a personal collection of computers, consoles and accessories together in a planned black IKEA TROFAST display. The illustrated shelves show all 19 objects. Each compartment opens the record for one item. The three unidentified cartridges share a neutral illustration.',
     recordsTitle: 'Reading the object notes',
     records: 'Each entry tells the history of the model and records what is known about the individual piece. System records link to their accessories and game cartridges. Some details, including the edition of Game & Watch: Ball, are still being checked.',
     guideTitle: 'The planned audio guide',
@@ -23,10 +23,10 @@ const ui = {
     systems: 'Sisteme', accessories: 'Accesorii și cartușe', system: 'Sistem',
     indexBtn: 'Catalogul colecției', figure: 'Fig. 01', caption: 'Amenajare propusă',
     hint: 'Selectează un obiect pentru a-l explora', markers: 'Marcaje', close: 'Închide',
-    object: 'Obiect', objects: 'obiecte', note: 'Despre exemplar', detail: 'Detaliu din ilustrația vitrinei',
-    previous: 'Înapoi', next: 'Înainte', reference: 'Istoria modelului', cabinetAlt: 'Ilustrația unei vitrine negre cu două coloane și șapte obiecte retro pe rafturi luminate în tonuri calde.',
+    object: 'Obiect', objects: 'obiecte', note: 'Despre exemplar', detail: 'Ilustrație a vitrinei generată cu IA',
+    previous: 'Înapoi', next: 'Înainte', reference: 'Istoria modelului', cabinetLabel: 'Vitrina interactivă a colecției',
     indexLabel: 'Catalogul expoziției', aboutLabel: 'Despre expoziție', aboutTitle: 'Despre vitrină',
-    about: 'RetroComp reunește o colecție personală de calculatoare, console și accesorii într-o vitrină neagră IKEA TROFAST, aflată în stadiul de proiect. Ilustrația generată cu IA prezintă o posibilă dispunere a șapte obiecte din colecție. Catalogul cuprinde întreaga colecție.',
+    about: 'RetroComp reunește o colecție personală de calculatoare, console și accesorii într-o vitrină neagră IKEA TROFAST, aflată în stadiul de proiect. Rafturile ilustrate prezintă toate cele 19 obiecte. Fiecare compartiment deschide fișa unui exemplar. Cele trei cartușe neidentificate folosesc aceeași ilustrație neutră.',
     recordsTitle: 'Cum se citesc fișele',
     records: 'Fiecare fișă prezintă istoria modelului și detaliile cunoscute despre exemplar. Fișele sistemelor includ legături către accesoriile și cartușele de joc aferente. Unele detalii, inclusiv ediția jocului Game & Watch: Ball, urmează să fie confirmate.',
     guideTitle: 'Ghidul audio propus',
@@ -40,34 +40,28 @@ const panelBody = document.querySelector('#panel-body');
 const panelLabel = document.querySelector('#panel-label');
 const closeButton = document.querySelector('.close-button');
 const markerToggle = document.querySelector('.marker-toggle');
-const artboard = document.querySelector('.artboard');
 const objects = document.querySelector('#objects');
 let language = 'en';
 try { if (localStorage.getItem('retrocomp-language') === 'ro') language = 'ro'; } catch {}
 const number = index => String(index + 1).padStart(2, '0');
 const local = value => Array.isArray(value) ? value[language === 'ro' ? 1 : 0] : value;
 const icon = (name, extra = '') => '<svg class="icon ' + extra + '" aria-hidden="true"><use href="#' + name + '"/></svg>';
-const objectPhoto = item => './assets/objects/' + item.id + '.jpg';
 const objectRoute = item => '#object/' + item.id;
 
+// Background percentages align each square with its cell in the four-column artwork.
+function illustration(item) {
+  const column = item.artCell % 4;
+  const row = Math.floor(item.artCell / 4);
+  return `<span class="shelf-art" aria-hidden="true" style="background-position:${column * 100 / 3}% ${row * 100 / 3}%"></span>`;
+}
+
 function drawObjects() {
-  objects.replaceChildren();
-  exhibits.forEach((item, i) => {
-    if (!item.area) return;
-    const [x, y, w, h] = item.area;
-    const link = document.createElement('a');
-    link.className = 'object';
-    link.href = objectRoute(item);
-    link.style.left = (100 * x / 1672) + '%';
-    link.style.top = (100 * y / 941) + '%';
-    link.style.width = (100 * w / 1672) + '%';
-    link.style.height = (100 * h / 941) + '%';
-    link.style.setProperty('--pin-x', (100 * (item.pin[0] - x) / w) + '%');
-    link.style.setProperty('--pin-y', (100 * (item.pin[1] - y) / h) + '%');
-    link.setAttribute('aria-label', number(i) + ' · ' + local(item.name));
-    link.innerHTML = '<span class="marker" aria-hidden="true">' + number(i) + '</span><span class="tip" aria-hidden="true">' + local(item.name) + '</span>';
-    objects.append(link);
-  });
+  objects.innerHTML = exhibits.map((item, i) => `
+    <li><a class="object" href="${objectRoute(item)}">
+      ${illustration(item)}
+      <span class="marker" aria-hidden="true">${number(i)}</span>
+      <span class="shelf-label">${local(item.name)}</span>
+    </a></li>`).join('');
 }
 
 function objectIndex() {
@@ -77,7 +71,7 @@ function objectIndex() {
     const rows = items.map(item => `
       <li><a href="${objectRoute(item)}">
         <span class="list-number">${number(exhibits.indexOf(item))}</span>
-        ${item.area ? `<img src="${objectPhoto(item)}" width="56" height="40" alt="">` : ''}
+        ${illustration(item)}
         <span class="list-name">${local(item.name)}</span>
         <span class="list-year">${item.year || '—'}</span>${icon('arrow')}
       </a></li>`).join('');
@@ -104,10 +98,10 @@ function objectRecord(item, i) {
   const related = item.system
     ? exhibits.filter(record => record.id === item.system)
     : exhibits.filter(record => record.system === item.id);
-  const picture = item.area ? `<figure class="record-picture"><img src="${objectPhoto(item)}" alt="${local(item.name)}"><figcaption>${t.detail}</figcaption></figure>` : '';
   const metadata = [item.inventoryId, local(item.category), item.year].filter(Boolean).join(' · ');
-  return `<article class="panel-content"><div class="record-main${picture ? '' : ' text-only'}">
-    ${picture}<div><div class="record-type">${metadata}</div>
+  return `<article class="panel-content"><div class="record-main">
+    <figure class="record-picture">${illustration(item)}<figcaption>${t.detail}</figcaption></figure>
+    <div><div class="record-type">${metadata}</div>
     <h2 id="panel-title">${local(item.name)}</h2><p>${local(item.history)}</p></div></div>
     ${item.note ? `<section class="record-note"><h3>${t.note}</h3><p>${local(item.note)}</p></section>` : ''}
     ${item.source ? `<a class="source" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${t.reference} · ${item.source[0]} ${icon('external')}</a>` : ''}
@@ -145,7 +139,7 @@ function renderLanguage() {
   document.querySelector('#title').innerHTML = t.title;
   document.querySelector('#main-nav').setAttribute('aria-label', t.nav);
   document.querySelector('.languages').setAttribute('aria-label', t.language);
-  document.querySelector('.cabinet-art').alt = t.cabinetAlt;
+  objects.setAttribute('aria-label', t.cabinetLabel);
   closeButton.setAttribute('aria-label', t.close);
   drawObjects();
   renderRoute();
@@ -180,7 +174,7 @@ document.addEventListener('click', event => {
   renderRoute();
 });
 markerToggle.addEventListener('click', () => {
-  const hidden = artboard.classList.toggle('hide-markers');
+  const hidden = objects.classList.toggle('hide-markers');
   markerToggle.setAttribute('aria-checked', String(!hidden));
 });
 panel.addEventListener('cancel', event => { event.preventDefault(); closePanel(); });
