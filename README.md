@@ -7,7 +7,7 @@ An interactive concept for a black TROFAST display. Select a pictured object or 
 ## Working on the display
 
 - Edit `catalog.js` to update model histories, references, inventory notes and illustrations. Each pair of translations is ordered English, then Romanian.
-- Every catalog record renders a clickable cabinet compartment. Its `artCell` selects one square of `assets/cabinet-shelves.jpg`, numbered from zero across each row of the 4 × 4 image. Separate records can share artwork.
+- Each system has a clickable cabinet compartment. Records with a parent `system` appear in the full catalog and link to their system. Each record’s `artCell` selects one square of `assets/cabinet-shelves.jpg`, numbered from zero across each row of the 4 × 4 image.
 - Link to an individual record with a fragment, for example [the ZX81 record](https://danadrianparaschiv.github.io/RetroComp/#object/zx81).
 
 ## Preview and publish

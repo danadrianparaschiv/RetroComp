@@ -9,7 +9,7 @@ const ui = {
     object: 'Object', objects: 'objects', note: 'Collection note', detail: 'AI-generated cabinet illustration',
     previous: 'Previous', next: 'Next', reference: 'Model history', cabinetLabel: 'Interactive collection cabinet',
     indexLabel: 'Exhibition catalogue', aboutLabel: 'Exhibition notes', aboutTitle: 'About the cabinet',
-    about: 'RetroComp brings a personal collection of computers, consoles and accessories together in a planned black IKEA TROFAST display. The illustrated shelves show all 19 objects. Each compartment opens the record for one item. The three unidentified cartridges share a neutral illustration.',
+    about: 'The illustrated cabinet shows the collection’s computers and game systems in a proposed black IKEA TROFAST display. Select a system to read its story. The full catalog also includes accessories and game cartridges.',
     recordsTitle: 'Reading the object notes',
     records: 'Each entry tells the history of the model and records what is known about the individual piece. System records link to their accessories and game cartridges. Some details, including the edition of Game & Watch: Ball, are still being checked.',
     guideTitle: 'The planned audio guide',
@@ -26,7 +26,7 @@ const ui = {
     object: 'Obiect', objects: 'obiecte', note: 'Despre exemplar', detail: 'Ilustrație a vitrinei generată cu IA',
     previous: 'Înapoi', next: 'Înainte', reference: 'Istoria modelului', cabinetLabel: 'Vitrina interactivă a colecției',
     indexLabel: 'Catalogul expoziției', aboutLabel: 'Despre expoziție', aboutTitle: 'Despre vitrină',
-    about: 'RetroComp reunește o colecție personală de calculatoare, console și accesorii într-o vitrină neagră IKEA TROFAST, aflată în stadiul de proiect. Rafturile ilustrate prezintă toate cele 19 obiecte. Fiecare compartiment deschide fișa unui exemplar. Cele trei cartușe neidentificate folosesc aceeași ilustrație neutră.',
+    about: 'Vitrina ilustrată prezintă calculatoarele și sistemele de joc din colecție într-o amenajare propusă cu mobilier negru IKEA TROFAST. Selectează un sistem pentru a-i citi povestea. Catalogul complet include și accesorii și cartușe de joc.',
     recordsTitle: 'Cum se citesc fișele',
     records: 'Fiecare fișă prezintă istoria modelului și detaliile cunoscute despre exemplar. Fișele sistemelor includ legături către accesoriile și cartușele de joc aferente. Unele detalii, inclusiv ediția jocului Game & Watch: Ball, urmează să fie confirmate.',
     guideTitle: 'Ghidul audio propus',
@@ -41,6 +41,7 @@ const panelLabel = document.querySelector('#panel-label');
 const closeButton = document.querySelector('.close-button');
 const markerToggle = document.querySelector('.marker-toggle');
 const objects = document.querySelector('#objects');
+const systems = exhibits.filter(item => !item.system);
 let language = 'en';
 try { if (localStorage.getItem('retrocomp-language') === 'ro') language = 'ro'; } catch {}
 const number = index => String(index + 1).padStart(2, '0');
@@ -56,7 +57,7 @@ function illustration(item) {
 }
 
 function drawObjects() {
-  objects.innerHTML = exhibits.map((item, i) => `
+  objects.innerHTML = systems.map((item, i) => `
     <li><a class="object" href="${objectRoute(item)}">
       ${illustration(item)}
       <span class="marker" aria-hidden="true">${number(i)}</span>
@@ -79,7 +80,7 @@ function objectIndex() {
   }
   return `<section class="panel-content"><div class="index-head"><h2 id="panel-title">${t.indexBtn}</h2>
     <span class="count">${exhibits.length} ${t.objects}</span></div>
-    ${group(t.systems, exhibits.filter(item => !item.system))}
+    ${group(t.systems, systems)}
     ${group(t.accessories, exhibits.filter(item => item.system))}</section>`;
 }
 
