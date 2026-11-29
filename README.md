@@ -2,12 +2,12 @@
 
 [Explore the cabinet](https://danadrianparaschiv.github.io/RetroComp/)
 
-An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. Collection notes distinguish planned items, ordered hardware and modern recreations.
+An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. The catalog includes all ten systems, six accessories and three game cartridges. Each peripheral and cartridge links to its system.
 
 ## Working on the display
 
 - Edit `catalog.js` to update the model histories, references, inventory notes and clickable areas. Each pair of translations is ordered English, then Romanian.
-- The `area` field is the object's left, top, width and height. The `pin` field is the centre of its numbered marker. All coordinates are pixels in the 1672 × 941 source image.
+- For illustrated records, the `area` field is the object's left, top, width and height. The `pin` field is the centre of its numbered marker. All coordinates are pixels in the 1672 × 941 source image.
 - Replace `assets/cabinet.jpg` and the corresponding crops in `assets/objects/` when a revised drawing or photograph is available. Adjust the coordinates and mobile crop for a different composition.
 - Link to an individual record with a fragment, for example [the ZX81 record](https://danadrianparaschiv.github.io/RetroComp/#object/zx81).
 
@@ -17,7 +17,7 @@ Serve this directory with `python3 -m http.server 8000` and open [the local prev
 
 ## Cabinet artwork
 
-The built-in ImageGen tool produced the cabinet concept. Each record uses a crop of the same illustration.
+The built-in ImageGen tool produced the cabinet concept. The seven pictured records use crops of the same illustration.
 
 <details><summary>Image generation prompt</summary>
 

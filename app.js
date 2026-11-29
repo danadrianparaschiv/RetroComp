@@ -3,14 +3,15 @@ const ui = {
     cabinetNav: 'Cabinet', aboutNav: 'About', kicker: 'Interactive exhibition',
     title: 'The Retro<br><em>Cabinet<span>.</span></em>', page: 'The Retro Cabinet',
     introduction: 'A personal collection of home computers, game consoles and their modern revivals.',
-    indexBtn: 'Object index', figure: 'Fig. 01', caption: 'Proposed cabinet layout',
+    systems: 'Systems', accessories: 'Accessories and cartridges', system: 'System',
+    indexBtn: 'Collection catalog', figure: 'Fig. 01', caption: 'Proposed cabinet layout',
     hint: 'Select an object to explore', markers: 'Markers', close: 'Close',
     object: 'Object', objects: 'objects', note: 'Collection note', detail: 'Detail from the cabinet concept',
     previous: 'Previous', next: 'Next', reference: 'Model history', cabinetAlt: 'Concept rendering of a black two-column cabinet with seven retro computing objects on warmly lit shelves.',
     indexLabel: 'Exhibition catalogue', aboutLabel: 'Exhibition notes', aboutTitle: 'About the cabinet',
-    about: 'RetroComp brings a personal collection of computers, consoles and accessories together in a planned black IKEA TROFAST display. The AI-generated cabinet study sketches one possible arrangement of the seven objects in the project notes.',
+    about: 'RetroComp brings a personal collection of computers, consoles and accessories together in a planned black IKEA TROFAST display. The AI-generated cabinet study sketches one possible arrangement of seven objects from the collection. The catalog includes the full collection.',
     recordsTitle: 'Reading the object notes',
-    records: 'Each entry tells the history of the model and records what is known about the individual piece. The two mini consoles are modern recreations. The Famicom is listed as ordered. Exact variants, condition and final shelf positions are still being checked.',
+    records: 'Each entry tells the history of the model and records what is known about the individual piece. System records link to their accessories and game cartridges. Some details, including the edition of Game & Watch: Ball, are still being checked.',
     guideTitle: 'The planned audio guide',
     guide: 'The physical display is designed to have a Romanian and English voice guide. Visitors would press a talk button and speak into a HyperX QuadCast S. A Raspberry Pi 5 would handle the conversation, with replies played through a Google Home Mini.',
     nav: 'Main navigation', language: 'Language'
@@ -19,14 +20,15 @@ const ui = {
     cabinetNav: 'Vitrină', aboutNav: 'Despre', kicker: 'Expoziție interactivă',
     title: 'Vitrina<br><em>retro<span>.</span></em>', page: 'Vitrina retro',
     introduction: 'O colecție personală de calculatoare, console de jocuri și recreări moderne ale acestora.',
-    indexBtn: 'Catalog', figure: 'Fig. 01', caption: 'Amenajare propusă',
+    systems: 'Sisteme', accessories: 'Accesorii și cartușe', system: 'Sistem',
+    indexBtn: 'Catalogul colecției', figure: 'Fig. 01', caption: 'Amenajare propusă',
     hint: 'Selectează un obiect pentru a-l explora', markers: 'Marcaje', close: 'Închide',
     object: 'Obiect', objects: 'obiecte', note: 'Despre exemplar', detail: 'Detaliu din ilustrația vitrinei',
     previous: 'Înapoi', next: 'Înainte', reference: 'Istoria modelului', cabinetAlt: 'Ilustrația unei vitrine negre cu două coloane și șapte obiecte retro pe rafturi luminate în tonuri calde.',
     indexLabel: 'Catalogul expoziției', aboutLabel: 'Despre expoziție', aboutTitle: 'Despre vitrină',
-    about: 'RetroComp reunește o colecție personală de calculatoare, console și accesorii într-o vitrină neagră IKEA TROFAST, aflată în stadiul de proiect. Ilustrația generată cu IA prezintă o posibilă dispunere a celor șapte obiecte menționate în proiect.',
+    about: 'RetroComp reunește o colecție personală de calculatoare, console și accesorii într-o vitrină neagră IKEA TROFAST, aflată în stadiul de proiect. Ilustrația generată cu IA prezintă o posibilă dispunere a șapte obiecte din colecție. Catalogul cuprinde întreaga colecție.',
     recordsTitle: 'Cum se citesc fișele',
-    records: 'Fiecare fișă prezintă istoria modelului și detaliile cunoscute despre exemplar. Cele două miniconsole sunt recreări moderne. Famicom figurează ca fiind comandat. Variantele exacte, starea exemplarelor și pozițiile finale pe rafturi urmează să fie confirmate.',
+    records: 'Fiecare fișă prezintă istoria modelului și detaliile cunoscute despre exemplar. Fișele sistemelor includ legături către accesoriile și cartușele de joc aferente. Unele detalii, inclusiv ediția jocului Game & Watch: Ball, urmează să fie confirmate.',
     guideTitle: 'Ghidul audio propus',
     guide: 'Proiectul vitrinei fizice include un ghid vocal în română și engleză. Vizitatorii ar apăsa un buton pentru a vorbi la un microfon HyperX QuadCast S. Un Raspberry Pi 5 ar gestiona conversația, iar răspunsurile s-ar auzi printr-un Google Home Mini.',
     nav: 'Navigare principală', language: 'Limbă'
@@ -51,6 +53,7 @@ const objectRoute = item => '#object/' + item.id;
 function drawObjects() {
   objects.replaceChildren();
   exhibits.forEach((item, i) => {
+    if (!item.area) return;
     const [x, y, w, h] = item.area;
     const link = document.createElement('a');
     link.className = 'object';
@@ -70,15 +73,20 @@ function drawObjects() {
 function objectIndex() {
   const t = ui[language];
   panelLabel.textContent = t.indexLabel;
-  const rows = exhibits.map((item, i) => `
-    <li><a href="${objectRoute(item)}">
-      <span class="list-number">${number(i)}</span>
-      <img src="${objectPhoto(item)}" width="56" height="40" alt="">
-      <span class="list-name">${local(item.name)}</span>
-      <span class="list-year">${item.year || '—'}</span>${icon('arrow')}
-    </a></li>`).join('');
+  function group(title, items) {
+    const rows = items.map(item => `
+      <li><a href="${objectRoute(item)}">
+        <span class="list-number">${number(exhibits.indexOf(item))}</span>
+        ${item.area ? `<img src="${objectPhoto(item)}" width="56" height="40" alt="">` : ''}
+        <span class="list-name">${local(item.name)}</span>
+        <span class="list-year">${item.year || '—'}</span>${icon('arrow')}
+      </a></li>`).join('');
+    return `<section class="index-group"><h3>${title} (${items.length})</h3><ul class="object-list">${rows}</ul></section>`;
+  }
   return `<section class="panel-content"><div class="index-head"><h2 id="panel-title">${t.indexBtn}</h2>
-    <span class="count">${exhibits.length} ${t.objects}</span></div><ol class="object-list">${rows}</ol></section>`;
+    <span class="count">${exhibits.length} ${t.objects}</span></div>
+    ${group(t.systems, exhibits.filter(item => !item.system))}
+    ${group(t.accessories, exhibits.filter(item => item.system))}</section>`;
 }
 
 function aboutPanel() {
@@ -93,12 +101,18 @@ function objectRecord(item, i) {
   const prev = exhibits[(i - 1 + exhibits.length) % exhibits.length];
   const next = exhibits[(i + 1) % exhibits.length];
   panelLabel.textContent = t.object + ' ' + number(i) + ' / ' + number(exhibits.length - 1);
-  return `<article class="panel-content"><div class="record-main">
-    <figure class="record-picture"><img src="${objectPhoto(item)}" alt="${local(item.name)}"><figcaption>${t.detail}</figcaption></figure>
-    <div><div class="record-type">${local(item.category)}${item.year ? ' · ' + item.year : ''}</div>
+  const related = item.system
+    ? exhibits.filter(record => record.id === item.system)
+    : exhibits.filter(record => record.system === item.id);
+  const picture = item.area ? `<figure class="record-picture"><img src="${objectPhoto(item)}" alt="${local(item.name)}"><figcaption>${t.detail}</figcaption></figure>` : '';
+  const metadata = [item.inventoryId, local(item.category), item.year].filter(Boolean).join(' · ');
+  return `<article class="panel-content"><div class="record-main${picture ? '' : ' text-only'}">
+    ${picture}<div><div class="record-type">${metadata}</div>
     <h2 id="panel-title">${local(item.name)}</h2><p>${local(item.history)}</p></div></div>
-    <section class="record-note"><h3>${t.note}</h3><p>${local(item.note)}</p>
-    <a class="source" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${t.reference} · ${item.source[0]} ${icon('external')}</a></section>
+    ${item.note ? `<section class="record-note"><h3>${t.note}</h3><p>${local(item.note)}</p></section>` : ''}
+    ${item.source ? `<a class="source" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${t.reference} · ${item.source[0]} ${icon('external')}</a>` : ''}
+    ${related.length ? `<section class="record-note"><h3>${item.system ? t.system : t.accessories}</h3>
+      <ul class="related-list">${related.map(record => `<li><a href="${objectRoute(record)}">${local(record.name)}</a></li>`).join('')}</ul></section>` : ''}
     </article><div class="panel-nav"><a href="${objectRoute(prev)}">${icon('arrow', 'back-arrow')} ${t.previous}</a>
     <a href="#index">${icon('list')} ${t.indexBtn}</a><a href="${objectRoute(next)}">${t.next} ${icon('arrow')}</a></div>`;
 }
