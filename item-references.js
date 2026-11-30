@@ -1,5 +1,13 @@
 // Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
 const sources = {
+  sinclairPress: ['Sinclair Research · The Sinclair Press Releases', 'https://www.sinclairql.net/downloads/Bills_Papers_The_Sinclair_Press_Releases-SCN07-0793-0300dpi-col-SSLk-ReadIRIS-SQPP.pdf'],
+  plusPrice: ['Centre for Computing History · Sinclair ZX Spectrum+', 'https://www.computinghistory.org.uk/det/510/Sinclair-ZX-Spectrum/'],
+  plus2Price: ['Sinclair User · Spectrum +2 (October 1986)', 'https://retroisle.com/sinclair/zxspectrum/Articles/sinclairuser_oct86.php'],
+  famicomPrice: ['Nintendo · Iwata Asks: Super Mario Developers', 'https://iwataasks.nintendo.com/interviews/wii/mario25th/2/1/'],
+  megaPrice: ['Special Reserve · ST Action, issue 31', 'https://www.atarimania.com/mags/pdf/atari_st_action_31.pdf'],
+  dtvPrice: ['Computer Collector · Atari Flashback vs C64 DTV (2004)', 'https://groups.google.com/g/comp.sys.cbm/c/aVKDG3eHQo0'],
+  miniPrice: ['PLAION · THEC64 Mini', 'https://press.plaion.com/de/THEC64-Mini'],
+  miniJoystickPrice: ['Skrolli · THEC64 Mini (2018)', 'https://skrolli.fi/RR1-2018.pysykotona.pdf'],
   zx81: ['European Society for Computer Preservation · Sinclair ZX 81', 'https://www.esocop.org/model.php?id=55'],
   zx81Book: ['Sinclair Research · ZX81 BASIC Programming', 'https://www.valoroso.it/file-share/documenti-manuali/Sinclair-ZX81-BASIC-programming.pdf'],
   ramSheet: ['Sinclair Research · ZX 16K RAM Pack — Instructions for use', 'https://www.zx81stuff.org.uk/zx81/hardwarefiles/s/Sinclair16K.Instructions.jpg'],
@@ -44,7 +52,17 @@ const spectrumTape = ['External cassette recorder via EAR and MIC, 1,500 baud', 
 const miniGuide = [['miniBook', 'EN']];
 const psGuides = [['psBook', 'EN'], ['psBookRo', 'RO']];
 const famicomGuide = [['famicomBook', 'JA']];
+const famicomControllerPrice = {
+  text:['Included with the Famicom. In Japan in July 1983, ¥14,800 bought the console with both attached controllers.',
+    'Inclus cu Famicom. În Japonia, în iulie 1983, consola cu ambele controlere atașate costa 14.800 de yeni.'],
+  refs:['famicomPrice','famicom']
+};
 const psController = {
+  price: {
+    text:['Included with the PlayStation Classic. In December 2018, the console and both controllers cost US$99.99 in the United States.',
+      'Inclus cu PlayStation Classic. În decembrie 2018, pachetul de lansare din SUA costa 99,99 USD și includea două controlere.'],
+    refs:['psFaq']
+  },
   specs: {
     host:'Sony PlayStation Classic (SCPH-1000R)',
     type:['Wired digital gamepad','Controler digital cu fir'],
@@ -56,6 +74,10 @@ const psController = {
     'Manualul consolei prezintă ambele controlere incluse, butoanele și conectarea pentru doi jucători.']
 };
 const famicomCart = {
+  price: {
+    text:['Unknown. The game title and edition are needed to match this cartridge to an original retail listing.',
+      'Necunoscut. Pentru a găsi prețul dintr-un catalog al epocii, trebuie identificate titlul jocului și ediția cartușului.']
+  },
   specs: {
     host:'Nintendo Family Computer (HVC-001)', type:['Game cartridge','Cartuș de joc'],
     interface:['60-contact edge connector, top-loading slot','Conector de margine cu 60 de contacte, introducere prin partea de sus'],
@@ -68,6 +90,11 @@ const famicomCart = {
 
 const itemReferences = {
   zx81: {
+    price: {
+      text:['£69.95 ready-built or £49.95 as a kit in the UK in March 1981. The assembled machine included a mains adaptor. For the kit, it cost £8.95 extra.',
+        'În martie 1981, în Regatul Unit, ZX81 costa 69,95 £ gata asamblat sau 49,95 £ sub formă de kit. Alimentatorul era inclus cu modelul asamblat și costa încă 8,95 £ pentru kit.'],
+      refs:['sinclairPress']
+    },
     specs: {
       maker:'Sinclair Research', cpu:'Z80A · 3.25 MHz', ram:['1 KB on board, expandable to 16 KB with the collection’s pack','1 KB pe placă, extensibil la 16 KB cu modulul din colecție'],
       rom:'8 KB · Sinclair BASIC', video:['Monochrome TV, 32 columns, 22 lines for BASIC output, 64 × 44 block graphics','Televizor monocrom, 32 de coloane, 22 de rânduri pentru ieșirea BASIC, grafică bloc 64 × 44'],
@@ -77,6 +104,11 @@ const itemReferences = {
     }, refs:['zx81','zx81Book'], manuals:[['zx81Book','EN']]
   },
   'zx81-ram': {
+    price: {
+      text:['£49.95 including VAT for Sinclair’s official 16 KB pack at the UK launch of the ZX81 in March 1981. The maker of this collection item is unconfirmed.',
+        'La lansarea ZX81 în Regatul Unit, în martie 1981, modulul oficial Sinclair de 16 KB costa 49,95 £ cu TVA inclus. Producătorul exemplarului din colecție rămâne neconfirmat.'],
+      refs:['sinclairPress']
+    },
     specs: {
       host:'Sinclair ZX81', type:['Plug-in RAM expansion','Modul extern de memorie RAM'], capacity:['16 KB total addressable RAM with the pack fitted','16 KB de RAM adresabil în total cu modulul instalat'],
       address:'0x4000–0x7FFF', interface:['Rear expansion edge connector','Conectorul de extensie din spatele calculatorului'],
@@ -86,6 +118,11 @@ const itemReferences = {
       'Fișa Sinclair explică instalarea modulului de 16 KB și verificarea capacității. Producătorul acestui exemplar rămâne neconfirmat.']
   },
   'zx-spectrum': {
+    price: {
+      text:['£125 for 16 KB or £175 for 48 KB at the UK launch in April 1982. The collection unit is provisionally identified as the 48 KB model.',
+        'În aprilie 1982, în Regatul Unit, modelul de 16 KB costa 125 £, iar cel de 48 KB costa 175 £. Exemplarul din colecție este identificat provizoriu ca model de 48 KB.'],
+      refs:['sinclairPress']
+    },
     specs: {
       maker:'Sinclair Research', cpu:'Zilog Z80A · 3.5 MHz',
       ram:['Sold with 16 or 48 KB. The collection unit is provisionally identified as 48 KB.','Comercializat cu 16 sau 48 KB. Exemplarul din colecție este identificat provizoriu ca varianta de 48 KB.'],
@@ -95,6 +132,11 @@ const itemReferences = {
     }, refs:['spectrum','spectrumBook'], manuals:[['spectrumBook','EN']]
   },
   'zx-spectrum-plus': {
+    price: {
+      text:['£179.95 for the complete 48 KB computer in the UK in October 1984.',
+        'În octombrie 1984, în Regatul Unit, calculatorul complet cu 48 KB costa 179,95 £.'],
+      refs:['plusPrice']
+    },
     specs: {
       maker:'Sinclair Research', cpu:'Zilog Z80A · 3.5 MHz', ram:'48 KB', rom:'16 KB · Sinclair BASIC',
       video:spectrumVideo, sound:['Internal beeper','Difuzor intern'],
@@ -104,6 +146,11 @@ const itemReferences = {
     }, refs:['plusBook','spectrum'], manuals:[['plusBook','EN']]
   },
   'zx-spectrum-plus-2': {
+    price: {
+      text:['£149 in the UK in 1986 for the original grey 128 KB model with its built-in cassette deck.',
+        'În 1986, în Regatul Unit, modelul original gri, cu 128 KB de memorie și casetofon integrat, costa 149 £.'],
+      refs:['plus2Price']
+    },
     specs: {
       model:['Original grey Spectrum +2 (1986)','Spectrum +2 gri, modelul original (1986)'],
       maker:'Amstrad', cpu:'Zilog Z80A · 3.54 MHz', ram:'128 KB', rom:['128 BASIC and 48 BASIC modes','Moduri 128 BASIC și 48 BASIC'],
@@ -115,6 +162,11 @@ const itemReferences = {
     }, refs:['plus2','plus2Book'], manuals:[['plus2Book','EN']]
   },
   famicom: {
+    price: {
+      text:['¥14,800 was Nintendo’s suggested price in Japan on 15 July 1983. The set included both controllers.',
+        'La lansarea din Japonia, pe 15 iulie 1983, Nintendo recomanda un preț de 14.800 de yeni pentru consola cu ambele controlere.'],
+      refs:['famicomPrice','famicom']
+    },
     specs: {
       model:'Nintendo HVC-001', cpu:'Ricoh 2A03 · 1.79 MHz', video:['Dedicated PPU, NTSC television output','Procesor video PPU dedicat, ieșire TV NTSC'],
       ram:['2 KB CPU work RAM and 2 KB video RAM','2 KB RAM de lucru pentru CPU și 2 KB RAM video'],
@@ -126,6 +178,11 @@ const itemReferences = {
     }, refs:['famicom','famicomCpu','famicomBook'], manuals:famicomGuide
   },
   'mega-drive-model-1': {
+    price: {
+      text:['£189.99 for the UK PAL console in 1990. Special Reserve advertised the launch bundle with Altered Beast and offered a second controller free.',
+        'În 1990, consola PAL costa 189,99 £ în Regatul Unit. La lansare, magazinul Special Reserve oferea pachetul cu Altered Beast și un al doilea controler gratuit.'],
+      refs:['megaPrice']
+    },
     specs: {
       model:['European PAL Mega Drive, Model 1','Mega Drive Model 1, versiunea europeană PAL'],
       cpu:['Motorola 68000 main CPU and Z80 sound CPU','Procesor principal Motorola 68000 și procesor de sunet Z80'],
@@ -138,6 +195,11 @@ const itemReferences = {
     }, refs:['mega','megaBook'], manuals:[['megaBook','EN / DE / FR / IT / NL']]
   },
   c64dtv: {
+    price: {
+      text:['US$30 for one joystick at QVC in December 2004, shortly after the US launch. The launch-day offer and this unit’s regional edition remain unconfirmed.',
+        'În decembrie 2004, la scurt timp după lansarea în SUA, QVC vindea un joystick cu 30 USD. Prețul din ziua lansării și ediția regională a exemplarului din colecție rămân neconfirmate.'],
+      refs:['dtvPrice']
+    },
     specs: {
       type:['C64-compatible computer built into a joystick','Calculator compatibil C64 integrat într-un joystick'],
       cpu:['DTV1 reference hardware implements a 6510-compatible CPU in a custom chip','În modelul de referință DTV1, un cip dedicat implementează un procesor compatibil 6510'],
@@ -151,6 +213,11 @@ const itemReferences = {
       'Ediția britanică Toy:Lobster din 2005 prezintă conectarea, comenzile și jocurile. Ediția regională a joystickului din colecție este neconfirmată.']
   },
   'thec64-mini': {
+    price: {
+      text:['€79.99 in Germany on 29 March 2018, including one USB joystick.',
+        'La lansarea din Germania, pe 29 martie 2018, prețul era de 79,99 € și includea un joystick USB.'],
+      refs:['miniPrice','mini']
+    },
     specs: {
       maker:'Retro Games Ltd.', model:['Half-scale Commodore 64 recreation','Recreare Commodore 64 la scara 1:2'],
       cpu:'Allwinner A20 · ARM Cortex-A7', memory:['256 MB RAM and 256 MB flash (2018 model)','256 MB RAM și 256 MB flash (modelul din 2018)'],
@@ -162,6 +229,11 @@ const itemReferences = {
     }, refs:['mini','miniBook','miniBoard'], manuals:miniGuide
   },
   'thec64-mini-joystick': {
+    price: {
+      text:['One joystick came with THEC64 Mini. A Finnish launch-period review in 2018 quoted €30 for a second joystick.',
+        'Un joystick era inclus cu THEC64 Mini. O recenzie finlandeză din perioada lansării, în 2018, indica un preț de 30 € pentru al doilea joystick.'],
+      refs:['miniJoystickPrice']
+    },
     specs: {
       host:'THEC64 Mini', type:['Wired digital joystick','Joystick digital cu fir'], interface:'USB',
       controls:['Directional stick and eight buttons','Manetă direcțională și opt butoane'],
@@ -171,6 +243,11 @@ const itemReferences = {
     note:['See “THEC64 Joystick” for the button layout and menu controls.','Secțiunea „THEC64 Joystick” prezintă dispunerea butoanelor și comenzile meniului.']
   },
   'playstation-classic': {
+    price: {
+      text:['US$99.99 in the United States and CA$129.99 in Canada on 3 December 2018, including two controllers.',
+        'La lansarea din 3 decembrie 2018, consola cu două controlere costa 99,99 USD în Statele Unite și 129,99 CAD în Canada.'],
+      refs:['psFaq']
+    },
     specs: {
       model:'Sony SCPH-1000R', cpu:'MediaTek MT8167A · ARM Cortex-A35', memory:'1 GB DDR3 · 16 GB eMMC', library:['20 pre-installed games','20 de jocuri preinstalate'],
       video:'HDMI · 720p / 480p', sound:'Linear PCM',
@@ -181,6 +258,10 @@ const itemReferences = {
     }, refs:['psBook','ps','psBoard'], manuals:psGuides
   },
   'game-and-watch': {
+    price: {
+      text:['Unknown for this Ball reissue. The “Colour Screen” box has yet to be matched to a manufacturer and edition.',
+        'Necunoscut pentru această reeditare Ball. Producătorul și ediția cutiei cu inscripția „Colour Screen” rămân de identificat.']
+    },
     specs: {
       type:['Handheld Ball reissue, according to the collection record','Reeditare portabilă Ball, conform fișei de colecție'],
       box:'“Colour Screen”', edition:['Manufacturer, model code and release year unconfirmed','Producătorul, codul modelului și anul lansării sunt neconfirmate'],
@@ -191,6 +272,7 @@ const itemReferences = {
       'Manual de referință pentru modelul original Nintendo AC-01. Inscripția „Colour Screen” nu identifică suficient această reeditare pentru a-i atribui un manual propriu.']
   },
   'famicom-controller-1': {
+    price: famicomControllerPrice,
     specs: {
       model:'Nintendo · Controller I', host:'Family Computer HVC-001', player:'1',
       interface:['Fixed cable to console','Cablu fix către consolă'], controls:['Directional pad, A and B','Cruce direcțională, A și B'], buttons:'SELECT, START'
@@ -198,6 +280,7 @@ const itemReferences = {
     note:['See the Controller I diagram in the console manual.','Vezi schema controlerului I din manualul consolei.']
   },
   'famicom-controller-2': {
+    price: famicomControllerPrice,
     specs: {
       model:'Nintendo · Controller II', host:'Family Computer HVC-001', player:'2',
       interface:['Fixed cable to console','Cablu fix către consolă'], controls:['Directional pad, A and B','Cruce direcțională, A și B'],
@@ -227,6 +310,10 @@ function renderReferences(entry, specsOpen) {
     <p class="reference-label">${local(['Specification sources','Sursele specificațiilor'])}</p>
     <ul class="document-links">${entry.refs.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>
   </details>
+  <section class="record-note item-price"><h2>${local(['Original retail price','Preț de vânzare la lansare'])}</h2>
+    <p>${local(entry.price.text)}</p>
+    ${entry.price.refs ? `<ul class="document-links">${entry.price.refs.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>` : ''}
+  </section>
   <section class="record-note item-manual"><h2>${local(['Manual','Manual'])}</h2>
     ${entry.note ? `<p>${local(entry.note)}</p>` : ''}
     <ul class="document-links">${entry.manuals.map(([id, lang]) => `<li>${sourceLink(id, lang)}</li>`).join('')}</ul>
