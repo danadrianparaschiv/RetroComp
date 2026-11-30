@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+# Catch newly staged private files even if someone force-added them.
+if git diff --cached --name-only --diff-filter=AR -z |
+    git check-ignore --no-index --stdin -z >/dev/null; then
+    echo "Commit stopped: a newly staged path matches an ignore rule. Review the staged files." >&2
+    exit 1
+else
+    status=$?
+    [ "$status" -eq 1 ] || exit "$status"
+fi
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "Install Gitleaks 8.30 or later to scan staged changes." >&2
+    exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner

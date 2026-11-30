@@ -1,1 +1,27 @@
 .DS_Store
+
+# Local credentials and device configuration
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.ssh/
+.aws/
+secrets/
+
+# Local guide runtime and visitor data
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+*.wav
+recordings/
+transcripts/
+
+# Keep camera originals separate from reviewed gallery exports
+photo-originals/

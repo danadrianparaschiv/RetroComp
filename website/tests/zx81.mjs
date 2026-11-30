@@ -1,4 +1,4 @@
-// Run with node --test tests/zx81.mjs from the site directory (Node 22+).
+// Run with node --test tests/zx81.mjs from the website directory (Node 22+).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
