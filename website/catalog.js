@@ -30,6 +30,18 @@ const exhibits = [
   },
   {
     id: 'zx-spectrum-plus-2', artCell: 3, inventoryId: 'RET-004', name: 'Sinclair ZX Spectrum +2', year: '1986',
+    photos: [
+      ['front-03', 'Front view of the grey Spectrum +2', 'Vedere din față a modelului Spectrum +2 gri'],
+      ['front-01', 'Keyboard and cassette deck seen from above', 'Tastatura și casetofonul văzute de sus'],
+      ['detail-keyboard', 'Letter keys and BASIC keywords', 'Tastele cu litere și cuvintele-cheie BASIC'],
+      ['detail-datarecorder', 'Datacorder with the cassette door open', 'Casetofonul Datacorder cu capacul deschis'],
+      ['rear-ports-01', 'Rear connectors seen from above', 'Conectorii din spate văzuți de sus'],
+      ['rear-ports-02', 'Rear panel and expansion port', 'Panoul din spate și portul de extensie'],
+      ['underside-label-01', 'Underside with the serial-number label', 'Partea inferioară cu eticheta numărului de serie'],
+      ['underside-label-02', 'Underside showing the feet and ventilation slots', 'Partea inferioară cu picioarele și fantele de ventilație'],
+      ['front-02', 'Overhead view of the complete case', 'Vedere de sus a întregii carcase'],
+      ['front-04', 'Front edge and cassette controls', 'Marginea frontală și butoanele casetofonului']
+    ],
     category: ['Home computer', 'Calculator personal'],
     history: [
       'Amstrad built a cassette recorder into the case of its first Sinclair-branded Spectrum. The +2 paired 128 KB of RAM with improved sound and joystick ports.',
