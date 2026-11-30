@@ -1,26 +1,16 @@
 # RetroComp
 
-[Explore the cabinet](https://danadrianparaschiv.github.io/RetroComp/)
+RetroComp is a bilingual retro-computing exhibit. The physical display has two modules, the cabinet and its voice guide. The public website lets visitors explore the collection in English and Romanian.
 
-An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. The catalog includes all ten systems, six accessories and three game cartridges. Each peripheral and cartridge links to its system.
+| Start here | What you'll find |
+| --- | --- |
+| [Build the cabinet](display/cabinet/) | Proposed TROFAST layout, parts list, audio hardware, wiring, and assembly checks |
+| [Run the voice guide](display/guide/) | Python application, Mac bench setup, tests, and the proposed Raspberry Pi installation |
+| [Explore the collection](https://danadrianparaschiv.github.io/RetroComp/) | 19 item pages with specifications, launch prices, manuals, and a ZX81 emulator |
+| [Work on the website](website/) | Static site source, catalog editing instructions, local preview, and Pages deployment |
 
-## Working on the display
+## Contributing files
 
-- Edit `catalog.js` to update model histories, references, inventory notes and illustrations. Each pair of translations is ordered English, then Romanian.
-- Each system has a clickable cabinet compartment. Records with a parent `system` appear in the full catalog and link to their system. Each record’s `artCell` selects one square of `assets/cabinet-shelves.jpg`, numbered from zero across each row of the 4 × 4 image.
-- Every record opens on its own page, for example [the ZX81 record](https://danadrianparaschiv.github.io/RetroComp/item.html?id=zx81). Existing `#object/<id>` bookmarks redirect to the corresponding page.
-- `item.html` and `item.js` provide the shared page layout. Use the stable catalog ID (`item.id` in the renderer) when adding features for a particular exhibit.
+Use the stable website item ID when adding a guide entry or an item photograph. The guide currently covers seven exhibits. Keep cabinet assembly photos with the build guide and reviewed item photos with the website assets.
 
-## ZX81 emulator
-
-Start the emulator from the Sinclair ZX81 item page. It runs the improved production 8 KB ROM with the collection’s 16 KB RAM expansion. Select the screen to use a physical keyboard or tap the on-screen keys. **Load .p file** opens a local ZX81 program snapshot.
-
-The CPU, firmware credits, corresponding source and licenses are in [zx81/credits.html](zx81/credits.html). Run the ROM-level regression tests with Node 22.7 or later using `node --test tests/zx81.mjs`.
-
-## Preview and publish
-
-Serve this directory with `python3 -m http.server 8000` and open [the local preview](http://localhost:8000/). The website uses plain HTML, CSS and JavaScript. GitHub Pages publishes the root of the `main` branch after each push.
-
-## Cabinet artwork
-
-ImageGen produced the illustrated compartments. The two PlayStation controllers share a model illustration and the three unidentified Famicom cartridges use the same unlabelled cartridge illustration. Each physical item has its own label and destination.
+Install Gitleaks 8.30 or later and run `git config --local core.hooksPath .githooks` once per checkout to enable the staged secret scan. Keep the voice guide key in the environment or in the guide's per-user configuration outside the repository. Keep recordings, transcripts, and camera originals local. Before adding photos, remove location and camera-owner metadata and check the image for addresses, private labels, and faces.
