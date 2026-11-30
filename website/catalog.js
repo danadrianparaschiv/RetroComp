@@ -30,6 +30,22 @@ const exhibits = [
   },
   {
     id: 'zx-spectrum-plus', artCell: 2, inventoryId: 'RET-003', name: 'Sinclair ZX Spectrum+', year: '1984',
+    photos: [
+      ['front-01', 'Keyboard and rainbow badge seen from above', 'Tastatura și emblema multicoloră văzute de sus'],
+      ['front-02', 'Low front view showing the keyboard profile', 'Vedere din față, de la nivelul tastaturii'],
+      ['side-left', 'Left side of the case and the raised keys', 'Partea stângă a carcasei și profilul tastelor'],
+      ['side-right', 'Right side of the case seen at desk level', 'Partea dreaptă a carcasei, văzută de la nivelul mesei'],
+      ['rear-ports', 'Rear panel with the expansion connector, cassette sockets and TV output', 'Panoul din spate cu conectorul de extensie, mufele pentru casetofon și ieșirea TV'],
+      ['underside', 'Underside with the folding feet, speaker grille and serial number', 'Partea inferioară cu picioarele rabatabile, grila difuzorului și numărul de serie'],
+      ['box-front', 'Front of the box with a picture of the Spectrum+ and a yellow warranty sticker', 'Fața cutiei cu imaginea calculatorului Spectrum+ și eticheta galbenă de garanție'],
+      ['box-side', 'Box panel with the Spectrum+ name and rainbow stripes', 'Panoul cutiei cu numele Spectrum+ și dungile multicolore'],
+      ['box-angle', 'Two faces of the box seen from above', 'Două fețe ale cutiei văzute de sus'],
+      ['power-adapter', 'Power adapter with its leads and three-pin mains plug', 'Alimentatorul cu cablurile sale și ștecherul cu trei pini'],
+      ['tv-cable', 'Television cable with both connectors visible', 'Cablul pentru televizor, cu ambele mufe la vedere'],
+      ['guide-front', 'Front cover of the ZX Spectrum+ User Guide', 'Coperta din față a ghidului de utilizare ZX Spectrum+'],
+      ['guide-contents', 'User guide open to the introduction and contents page', 'Ghidul deschis la introducere și la cuprins'],
+      ['guide-back', 'Back cover of the user guide with its barcode', 'Coperta din spate a ghidului, cu codul de bare']
+    ],
     category: ['Home computer', 'Calculator personal'],
     history: [
       'Sinclair Research gave the 48 KB Spectrum a redesigned case, a larger keyboard and a reset button. Inside, the Zilog Z80A ran at 3.5 MHz.',
