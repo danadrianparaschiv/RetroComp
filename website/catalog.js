@@ -50,6 +50,14 @@ const exhibits = [
   },
   {
     id: 'famicom', artCell: 4, inventoryId: 'RET-005', name: 'Nintendo Family Computer (Famicom)', year: '1983',
+    photos: [
+      ['front-03', 'Famicom with its two wired controllers laid out on either side', 'Famicom cu cele două controlere cu fir așezate de o parte și de alta'],
+      ['front-01', 'Console with the controllers docked along the sides', 'Consola cu ambele controlere în suporturile laterale'],
+      ['front-02', 'Front expansion port beneath the Family Computer nameplate', 'Portul frontal de extensie de sub inscripția Family Computer'],
+      ['side-left', 'Left side with the controller holder empty', 'Partea stângă cu suportul controlerului gol'],
+      ['rear-ports', 'Rear connectors between the two controller cables', 'Conectorii din spate, între cablurile celor două controlere'],
+      ['front-04', 'Top of the console seen from the rear', 'Partea superioară a consolei, văzută din spate']
+    ],
     category: ['Game console', 'Consolă de jocuri'],
     history: [
       'Nintendo introduced the Family Computer in Japan in 1983. The cream and red console became known as the Famicom. Players overseas would meet the system under another name, the Nintendo Entertainment System.',
