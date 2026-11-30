@@ -31,6 +31,7 @@ function renderItem() {
   const hasEmulator = item.id === 'zx81';
   const heading = `<p class="record-type">${metadata.join(' · ')}</p><h1>${name}</h1>`;
   record.innerHTML = catalogLink + (hasEmulator ? `<header class="item-heading">${heading}</header>` : '');
+  const specsOpen = details.querySelector('.item-specs')?.open;
   details.innerHTML = `
     <article class="record-main">
       <figure class="record-picture">
@@ -41,6 +42,7 @@ function renderItem() {
         ${hasEmulator ? '' : heading}
         <p>${local(item.history)}</p>
         ${item.source ? `<a class="source" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${t.reference} · ${item.source[0]} ${icon('external')}</a>` : ''}
+        ${typeof itemReferences !== 'undefined' ? renderReferences(itemReferences[item.id], specsOpen) : ''}
         ${item.note ? `<section class="record-note"><h2>${t.note}</h2><p>${local(item.note)}</p></section>` : ''}
         ${related.length ? `<section class="record-note"><h2>${item.system ? t.system : t.accessories}</h2>
           <ul class="related-list">${related.map(record => `<li><a href="${objectRoute(record)}">${local(record.name)}</a></li>`).join('')}</ul>

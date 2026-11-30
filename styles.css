@@ -188,3 +188,15 @@ dialog::backdrop {background:rgba(11,11,9,.76);backdrop-filter:blur(5px)}
 }
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important}}
 .record-nav[hidden] {display:none}
+
+.item-specs summary {cursor:pointer;color:var(--ink);font-size:15px;font-weight:650;width:fit-content;padding:4px 5px 4px 0}
+.item-specs summary::marker {color:var(--amber)}
+.item-specs summary:focus-visible {outline:2px solid var(--amber);outline-offset:3px}
+.item-specs dl {margin:12px 0;font-size:.9em}
+.item-specs dl > div {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2.4fr);gap:12px;border-top:1px solid var(--rule);padding:7px 0}
+.item-specs dt,.reference-label,.doc-lang {color:var(--muted)}
+.item-specs dd {margin:0}
+.reference-label {font-size:13px}
+.document-links {display:grid;gap:4px;list-style:none;margin:4px 0 0;padding:0;font-size:.9em}
+.document-links a {color:var(--amber);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.document-links .icon {display:inline-block;width:.85em;height:.85em;vertical-align:baseline}

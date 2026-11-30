@@ -1,0 +1,234 @@
+// Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
+const sources = {
+  zx81: ['European Society for Computer Preservation · Sinclair ZX 81', 'https://www.esocop.org/model.php?id=55'],
+  zx81Book: ['Sinclair Research · ZX81 BASIC Programming', 'https://www.valoroso.it/file-share/documenti-manuali/Sinclair-ZX81-BASIC-programming.pdf'],
+  ramSheet: ['Sinclair Research · ZX 16K RAM Pack — Instructions for use', 'https://www.zx81stuff.org.uk/zx81/hardwarefiles/s/Sinclair16K.Instructions.jpg'],
+  spectrum: ['Sinclair Research · ZX Spectrum Technical Data', 'https://k1.spdns.de/Vintage/Sinclair/82/Sinclair%20ZX%20Spectrum/Tech%20specs/ZX%20Spectrum%20Technical%20Data.html'],
+  spectrumBook: ['Sinclair Research · ZX Spectrum BASIC Programming', 'https://www.worldofspectrum.net/ZXBasicManual/index.html'],
+  plusBook: ['Sinclair Research / Dorling Kindersley · ZX Spectrum+ User Guide', 'https://z00m.speccy.cz/files/ZXSpectrumPlusUserGuide.pdf'],
+  plus2: ['Centre for Computing History · Sinclair ZX Spectrum +2', 'https://www.computinghistory.org.uk/det/3648/Sinclair-ZX-Spectrum-2/'],
+  plus2Book: ['Amstrad · ZX Spectrum +2 Manual', 'https://raw.githubusercontent.com/spectrum4/notes/master/ZXSpectrum%2B2Manual.pdf'],
+  famicom: ['Nintendo · Family Computer HVC-001', 'https://www.nintendo.com/jp/famicom/hardware/index.html'],
+  famicomBook: ['Nintendo · ファミリーコンピュータ 取扱説明書', 'https://20thcenturyvideogames.com/sistemas/Nintendo-NES/manuales/NESFamicom.pdf'],
+  famicomCpu: ['NESdev · CPU reference', 'https://www.nesdev.org/wiki/CPU_ALL'],
+  cartridge: ['NESdev · Famicom cartridge connector', 'https://www.nesdev.org/wiki/Cartridge_connector'],
+  mega: ['SEGA · Genesis Technical Overview', 'https://segaretro.org/images/1/18/GenesisTechnicalOverview.pdf'],
+  megaBook: ['SEGA · Mega Drive Instruction Manual', 'https://segaretro.org/images/b/b3/Sega_Mega_Drive_Model_1_EU_Manual.pdf'],
+  dtv: ['Larry Anderson · Commodore 64 DTV', 'https://portcommodore.com/dokuwiki/doku.php?id=larry:comp:commodore:commodore_8-bit_computer_family'],
+  dtvBook: ['Toy:Lobster · Set-up Guide and Play Instructions', 'https://textrich.com/retro/c64d2tv.pdf'],
+  mini: ['Retro Games Ltd. · THEC64 Mini', 'https://retrogames.biz/products/thec64-mini/'],
+  miniBoard: ['C64-Wiki · THEC64 Mini hardware', 'https://www.c64-wiki.com/wiki/THEC64Mini'],
+  miniBook: ['Retro Games Ltd. · THEC64 Mini & THEC64 User Manual', 'https://retrogames.biz/support/thec64-mini/manuals/'],
+  psBoard: ['PC Watch · PlayStation Classic hardware teardown', 'https://pc.watch.impress.co.jp/docs/topic/review/1156344.html'],
+  psFaq: ['Sony · PlayStation Classic FAQ', 'https://blog.playstation.com/2018/11/26/playstation-classic-the-miniature-ultimate-faq/'],
+  ps: ['Sony Interactive Entertainment · PlayStation Classic', 'https://sonyinteractive.com/en/press-releases/2018/sony-interactive-entertainment-announces-playstationclassic-available-globally-from-december-3/'],
+  psBook: ['Sony · PlayStation Classic Instruction Manual (SCPH-1000R)', 'https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps-classic/SCPH-1000R_PS%20Classic_IM%24en.pdf'],
+  psBookRo: ['Sony · PlayStation Classic — Manual de instrucțiuni (SCPH-1000R)', 'https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps-classic/RO%20PlayStation%20Classic%20Instruction%20Manual_Web.pdf'],
+  ballBook: ['Nintendo · Electronic Game & Watch Ball (AC-01)', 'https://gameandwatch.ru/wp-content/uploads/manual/game_watch/Ball_Silver_Series_Manual_GNW.pdf']
+};
+
+const specLabels = {
+  model:['Model','Model'], maker:['Manufacturer','Producător'], cpu:['Processor','Procesor'],
+  ram:['RAM','RAM'], rom:['ROM / firmware','ROM / firmware'], video:['Display','Afișare'],
+  sound:['Sound','Sunet'], controls:['Controls','Comenzi'], media:['Software / media','Software / suport'],
+  ports:['Connections','Conexiuni'], power:['Power','Alimentare'], size:['Size (W × D × H)','Dimensiuni (L × A × Î)'],
+  weight:['Weight','Masă'], host:['Compatible system','Sistem compatibil'], type:['Type','Tip'],
+  cable:['Cable length','Lungimea cablului'], address:['Address range','Interval de adrese'], interface:['Interface','Interfață'],
+  buttons:['Buttons','Butoane'], player:['Player','Jucător'], memory:['Memory','Memorie'],
+  capacity:['Capacity','Capacitate'], edition:['Edition','Ediție'], title:['Game title','Titlul jocului'],
+  box:['Box marking','Inscripție pe ambalaj'], origin:['Publisher / year','Editor / an'], library:['Included games','Jocuri incluse']
+};
+
+const spectrumVideo = ['256 × 192 pixels, 8 colours with brightness and flash attributes', '256 × 192 pixeli, 8 culori cu atribute de luminozitate și clipire'];
+const spectrumTape = ['External cassette recorder via EAR and MIC, 1,500 baud', 'Casetofon extern prin EAR și MIC, 1.500 baud'];
+const miniGuide = [['miniBook', 'EN']];
+const psGuides = [['psBook', 'EN'], ['psBookRo', 'RO']];
+const famicomGuide = [['famicomBook', 'JA']];
+const psController = {
+  specs: {
+    host:'Sony PlayStation Classic (SCPH-1000R)',
+    type:['Wired digital gamepad','Controler digital cu fir'],
+    controls:['Directional pad, △ ○ × □, L1/R1, L2/R2, SELECT and START','Cruce direcțională, △ ○ × □, L1/R1, L2/R2, SELECT și START'],
+    interface:['USB cable to controller port 1 or 2','Cablu USB la portul de controler 1 sau 2'],
+    cable:'1.5 m', weight:['About 140 g','Aproximativ 140 g']
+  }, refs:['psBook','psFaq'], manuals:psGuides,
+  note:['The console manual covers both supplied controllers, their buttons and multiplayer connections.',
+    'Manualul consolei prezintă ambele controlere incluse, butoanele și conectarea pentru doi jucători.']
+};
+const famicomCart = {
+  specs: {
+    host:'Nintendo Family Computer (HVC-001)', type:['Game cartridge','Cartuș de joc'],
+    interface:['60-contact edge connector, top-loading slot','Conector de margine cu 60 de contacte, introducere prin partea de sus'],
+    title:['Unidentified in the collection','Neidentificat în colecție'],
+    origin:['Unidentified','Neidentificate'], capacity:['ROM size, board type and save hardware unknown','Capacitatea ROM, tipul plăcii și memoria pentru salvări sunt necunoscute']
+  }, refs:['famicom','cartridge'], manuals:famicomGuide,
+  note:['The title is still unidentified. Nintendo’s console manual shows how to insert and eject a cartridge. A label or product code is needed to match the game booklet.',
+    'Titlul este încă neidentificat. Manualul consolei Nintendo arată cum se introduce și se scoate un cartuș. Eticheta sau codul produsului ar permite identificarea manualului jocului.']
+};
+
+const itemReferences = {
+  zx81: {
+    specs: {
+      maker:'Sinclair Research', cpu:'Z80A · 3.25 MHz', ram:['1 KB on board, expandable to 16 KB with the collection’s pack','1 KB pe placă, extensibil la 16 KB cu modulul din colecție'],
+      rom:'8 KB · Sinclair BASIC', video:['Monochrome TV, 32 columns, 22 lines for BASIC output, 64 × 44 block graphics','Televizor monocrom, 32 de coloane, 22 de rânduri pentru ieșirea BASIC, grafică bloc 64 × 44'],
+      controls:['Membrane keyboard with BASIC keywords','Tastatură cu membrană și comenzi BASIC'],
+      media:['External cassette recorder','Casetofon extern'], ports:['UHF TV, EAR, MIC, rear expansion connector','TV UHF, EAR, MIC, conector de extensie în spate'],
+      power:['External 9 V DC supply','Sursă externă de 9 V c.c.'], size:'167 × 175 × 38 mm', weight:'340 g'
+    }, refs:['zx81','zx81Book'], manuals:[['zx81Book','EN']]
+  },
+  'zx81-ram': {
+    specs: {
+      host:'Sinclair ZX81', type:['Plug-in RAM expansion','Modul extern de memorie RAM'], capacity:['16 KB total addressable RAM with the pack fitted','16 KB de RAM adresabil în total cu modulul instalat'],
+      address:'0x4000–0x7FFF', interface:['Rear expansion edge connector','Conectorul de extensie din spatele calculatorului'],
+      power:['Supplied by the computer','De la calculator'], maker:['Attribution to Sinclair Research is unconfirmed for this pack','Atribuirea acestui exemplar firmei Sinclair Research este neconfirmată']
+    }, refs:['ramSheet','zx81Book'], manuals:[['ramSheet','EN']],
+    note:['Sinclair’s leaflet covers fitting the 16 KB pack and checking its capacity. The manufacturer of this specimen is still unconfirmed.',
+      'Fișa Sinclair explică instalarea modulului de 16 KB și verificarea capacității. Producătorul acestui exemplar rămâne neconfirmat.']
+  },
+  'zx-spectrum': {
+    specs: {
+      maker:'Sinclair Research', cpu:'Zilog Z80A · 3.5 MHz',
+      ram:['Sold with 16 or 48 KB. The collection unit is provisionally identified as 48 KB.','Comercializat cu 16 sau 48 KB. Exemplarul din colecție este identificat provizoriu ca varianta de 48 KB.'],
+      rom:'16 KB · Sinclair BASIC', video:spectrumVideo, sound:['Internal beeper','Difuzor intern'],
+      controls:['40 rubber keys with BASIC keywords','40 de taste de cauciuc cu comenzi BASIC'],
+      media:spectrumTape, ports:['UHF TV, EAR, MIC, expansion bus','TV UHF, EAR, MIC, magistrală de extensie'], size:'233 × 144 × 30 mm'
+    }, refs:['spectrum','spectrumBook'], manuals:[['spectrumBook','EN']]
+  },
+  'zx-spectrum-plus': {
+    specs: {
+      maker:'Sinclair Research', cpu:'Zilog Z80A · 3.5 MHz', ram:'48 KB', rom:'16 KB · Sinclair BASIC',
+      video:spectrumVideo, sound:['Internal beeper','Difuzor intern'],
+      controls:['Keyboard with separate cursor keys and a reset button on the case','Tastatură cu taste de cursor separate și buton de resetare pe carcasă'],
+      media:spectrumTape, ports:['UHF TV, EAR, MIC, expansion bus','TV UHF, EAR, MIC, magistrală de extensie'],
+      power:['External 9 V DC supply','Sursă externă de 9 V c.c.']
+    }, refs:['plusBook','spectrum'], manuals:[['plusBook','EN']]
+  },
+  'zx-spectrum-plus-2': {
+    specs: {
+      model:['Original grey Spectrum +2 (1986)','Spectrum +2 gri, modelul original (1986)'],
+      maker:'Amstrad', cpu:'Zilog Z80A · 3.54 MHz', ram:'128 KB', rom:['128 BASIC and 48 BASIC modes','Moduri 128 BASIC și 48 BASIC'],
+      video:spectrumVideo, sound:['Three-channel programmable sound generator','Generator de sunet programabil cu trei canale'],
+      media:['Built-in Datacorder cassette deck','Casetofon Datacorder integrat'],
+      controls:['Spring-loaded keyboard, two Sinclair joystick ports','Tastatură cu arc, două porturi pentru joystick Sinclair'],
+      ports:['RF TV, RGB monitor, sound, RS-232/MIDI, keypad and expansion bus','TV RF, monitor RGB, sunet, RS-232/MIDI, tastatură numerică și magistrală de extensie'],
+      power:['External 9 V DC supply','Sursă externă de 9 V c.c.']
+    }, refs:['plus2','plus2Book'], manuals:[['plus2Book','EN']]
+  },
+  famicom: {
+    specs: {
+      model:'Nintendo HVC-001', cpu:'Ricoh 2A03 · 1.79 MHz', video:['Dedicated PPU, NTSC television output','Procesor video PPU dedicat, ieșire TV NTSC'],
+      ram:['2 KB CPU work RAM and 2 KB video RAM','2 KB RAM de lucru pentru CPU și 2 KB RAM video'],
+      media:['Interchangeable Famicom cartridges','Cartușe Famicom interschimbabile'],
+      controls:['Two attached controllers. I has START/SELECT. II has a microphone and volume slider.','Două controlere atașate. I are START/SELECT, iar II are microfon și reglaj de volum.'],
+      ports:['Japanese RF channels 1/2, front expansion connector','Canalele RF japoneze 1/2, conector frontal de extensie'],
+      power:['HVC-002 adaptor, 10 V DC / 850 mA. Console draws about 4 W.','Adaptor HVC-002, 10 V c.c. / 850 mA. Consola consumă aproximativ 4 W.'],
+      size:'150 × 220 × 60 mm'
+    }, refs:['famicom','famicomCpu','famicomBook'], manuals:famicomGuide
+  },
+  'mega-drive-model-1': {
+    specs: {
+      model:['European PAL Mega Drive, Model 1','Mega Drive Model 1, versiunea europeană PAL'],
+      cpu:['Motorola 68000 main CPU and Z80 sound CPU','Procesor principal Motorola 68000 și procesor de sunet Z80'],
+      memory:['64 KB main RAM, 8 KB sound RAM, 64 KB video RAM','64 KB RAM principal, 8 KB RAM pentru sunet, 64 KB RAM video'],
+      video:['Custom VDP, palette of 512 colours, two scrolling planes and hardware sprites','VDP dedicat, paletă de 512 culori, două planuri de derulare și sprite-uri hardware'],
+      sound:['Six FM channels plus PSG tone and noise. Front stereo headphone jack with volume slider.','Șase canale FM, plus tonuri și zgomot PSG. Ieșire frontală stereo pentru căști, cu reglaj de volum.'],
+      media:['ROM cartridge and side expansion slot','Cartuș ROM și slot lateral de extensie'],
+      controls:['Two controller ports. Standard pad has D-pad, START, A, B and C.','Două porturi pentru controlere. Controlerul standard are cruce direcțională, START, A, B și C.'],
+      ports:['A/V output and TV connection according to regional package','Ieșire A/V și conexiune TV în funcție de pachetul regional']
+    }, refs:['mega','megaBook'], manuals:[['megaBook','EN / DE / FR / IT / NL']]
+  },
+  c64dtv: {
+    specs: {
+      type:['C64-compatible computer built into a joystick','Calculator compatibil C64 integrat într-un joystick'],
+      cpu:['DTV1 reference hardware implements a 6510-compatible CPU in a custom chip','În modelul de referință DTV1, un cip dedicat implementează un procesor compatibil 6510'],
+      library:['30 built-in games on the 2004 DTV1','30 de jocuri integrate pe modelul DTV1 din 2004'],
+      memory:['The DTV1 reference model has 128 KB RAM and 2 MB ROM. Board revision of this unit is unverified.','Modelul de referință DTV1 are 128 KB RAM și 2 MB ROM. Revizia plăcii acestui exemplar este neconfirmată.'],
+      controls:['Directional stick and fire buttons, game selection from the TV menu','Manetă direcțională și butoane de foc, selectarea jocurilor din meniul de pe televizor'],
+      ports:['Fixed A/V lead with yellow composite video and white mono audio plugs','Cablu A/V fix cu mufă galbenă pentru video compozit și mufă albă pentru sunet mono'],
+      power:['4 × AA (LR6) alkaline batteries','4 baterii alcaline AA (LR6)']
+    }, refs:['dtv','dtvBook'], manuals:[['dtvBook','EN']],
+    note:['Toy:Lobster’s 2005 UK edition covers setup, controls and games. The regional edition of the collection joystick is unconfirmed.',
+      'Ediția britanică Toy:Lobster din 2005 prezintă conectarea, comenzile și jocurile. Ediția regională a joystickului din colecție este neconfirmată.']
+  },
+  'thec64-mini': {
+    specs: {
+      maker:'Retro Games Ltd.', model:['Half-scale Commodore 64 recreation','Recreare Commodore 64 la scara 1:2'],
+      cpu:'Allwinner A20 · ARM Cortex-A7', memory:['256 MB RAM and 256 MB flash (2018 model)','256 MB RAM și 256 MB flash (modelul din 2018)'],
+      video:['720p via HDMI','720p prin HDMI'], library:['64 built-in games','64 de jocuri integrate'],
+      rom:['C64 BASIC available in classic mode','C64 BASIC disponibil în modul clasic'],
+      media:['USB storage for additional software and saved programs','Stocare USB pentru software suplimentar și programe salvate'],
+      controls:['Supplied USB joystick, external USB keyboard for typing','Joystick USB inclus, tastatură USB externă pentru introducerea textului'],
+      ports:['HDMI, 2 × USB, Micro-USB power','HDMI, 2 × USB, alimentare Micro-USB'], power:['5 V DC via USB','5 V c.c. prin USB']
+    }, refs:['mini','miniBook','miniBoard'], manuals:miniGuide
+  },
+  'thec64-mini-joystick': {
+    specs: {
+      host:'THEC64 Mini', type:['Wired digital joystick','Joystick digital cu fir'], interface:'USB',
+      controls:['Directional stick and eight buttons','Manetă direcțională și opt butoane'],
+      buttons:['Two fire, two shoulder, A, B, C and MENU','Două butoane de foc, două superioare, A, B, C și MENU'],
+      power:['Via the USB connection','Prin conexiunea USB']
+    }, refs:['miniBook','mini'], manuals:miniGuide,
+    note:['See “THEC64 Joystick” for the button layout and menu controls.','Secțiunea „THEC64 Joystick” prezintă dispunerea butoanelor și comenzile meniului.']
+  },
+  'playstation-classic': {
+    specs: {
+      model:'Sony SCPH-1000R', cpu:'MediaTek MT8167A · ARM Cortex-A35', memory:'1 GB DDR3 · 16 GB eMMC', library:['20 pre-installed games','20 de jocuri preinstalate'],
+      video:'HDMI · 720p / 480p', sound:'Linear PCM',
+      controls:['Two wired digital controllers','Două controlere digitale cu fir'],
+      ports:['HDMI out, two controller ports, Micro-B USB power','Ieșire HDMI, două porturi pentru controlere, alimentare USB Micro-B'],
+      power:['5 V DC / 1.0 A, maximum 5 W','5 V c.c. / 1,0 A, maximum 5 W'],
+      size:'149 × 105 × 33 mm', weight:['Console about 170 g','Consola aproximativ 170 g']
+    }, refs:['psBook','ps','psBoard'], manuals:psGuides
+  },
+  'game-and-watch': {
+    specs: {
+      type:['Handheld Ball reissue, according to the collection record','Reeditare portabilă Ball, conform fișei de colecție'],
+      box:'“Colour Screen”', edition:['Manufacturer, model code and release year unconfirmed','Producătorul, codul modelului și anul lansării sunt neconfirmate'],
+      controls:['The original AC-01 has left/right buttons, GAME A, GAME B and TIME','Modelul original AC-01 are butoane stânga/dreapta, GAME A, GAME B și TIME'],
+      power:['Battery type of this reissue unconfirmed','Tipul bateriei acestei reeditări este neconfirmat']
+    }, refs:['ballBook'], manuals:[['ballBook','EN']],
+    note:['Reference for the original Nintendo AC-01. The “Colour Screen” packaging does not identify this reissue well enough to match its own manual.',
+      'Manual de referință pentru modelul original Nintendo AC-01. Inscripția „Colour Screen” nu identifică suficient această reeditare pentru a-i atribui un manual propriu.']
+  },
+  'famicom-controller-1': {
+    specs: {
+      model:'Nintendo · Controller I', host:'Family Computer HVC-001', player:'1',
+      interface:['Fixed cable to console','Cablu fix către consolă'], controls:['Directional pad, A and B','Cruce direcțională, A și B'], buttons:'SELECT, START'
+    }, refs:['famicom'], manuals:famicomGuide,
+    note:['See the Controller I diagram in the console manual.','Vezi schema controlerului I din manualul consolei.']
+  },
+  'famicom-controller-2': {
+    specs: {
+      model:'Nintendo · Controller II', host:'Family Computer HVC-001', player:'2',
+      interface:['Fixed cable to console','Cablu fix către consolă'], controls:['Directional pad, A and B','Cruce direcțională, A și B'],
+      sound:['Built-in microphone with volume slider','Microfon încorporat cu reglaj de volum']
+    }, refs:['famicom'], manuals:famicomGuide,
+    note:['See the Controller II diagram for the microphone and its volume control.','Vezi schema controlerului II pentru microfon și reglajul de volum.']
+  },
+  'playstation-classic-controller-1':psController,
+  'playstation-classic-controller-2':psController,
+  'famicom-cartridge-1':famicomCart,
+  'famicom-cartridge-2':famicomCart,
+  'famicom-cartridge-3':famicomCart
+};
+
+function renderReferences(entry, specsOpen) {
+  if (!entry) return '';
+  const sourceLink = (id, languageCode = '') => {
+    const [title, href] = sources[id];
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${title}${languageCode ? ` <span class="doc-lang">(${languageCode})</span>` : ''} ${icon('external')}</a>`;
+  };
+  const rows = Object.entries(entry.specs).map(([field, value]) =>
+    `<div><dt>${local(specLabels[field])}</dt><dd>${local(value)}</dd></div>`
+  ).join('');
+  return `<details class="record-note item-specs"${specsOpen ? ' open' : ''}>
+    <summary>${local(['Full specifications','Specificații complete'])}</summary>
+    <dl>${rows}</dl>
+    <p class="reference-label">${local(['Specification sources','Sursele specificațiilor'])}</p>
+    <ul class="document-links">${entry.refs.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>
+  </details>
+  <section class="record-note item-manual"><h2>${local(['Manual','Manual'])}</h2>
+    ${entry.note ? `<p>${local(entry.note)}</p>` : ''}
+    <ul class="document-links">${entry.manuals.map(([id, lang]) => `<li>${sourceLink(id, lang)}</li>`).join('')}</ul>
+  </section>`;
+}
