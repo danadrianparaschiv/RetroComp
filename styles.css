@@ -100,6 +100,7 @@ dialog::backdrop {background:rgba(11,11,9,.76);backdrop-filter:blur(5px)}
 .record-picture figcaption {display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font:10px/1.5 var(--mono)}
 .record-picture figcaption span {color:var(--amber);white-space:nowrap}
 .record-copy {color:#d2cfc4;font-size:clamp(16px,1.2vw,18px);line-height:1.65}
+.item-heading {margin:26px 0}
 .record-type {font:12px/1.5 var(--mono);color:var(--amber)}
 .item-page h1 {font:400 clamp(44px,5.1vw,78px)/1 var(--serif);letter-spacing:-.035em;color:var(--ink);margin:14px 0 20px;overflow-wrap:break-word}
 .record-note {margin-top:24px;border-top:1px solid var(--rule);padding-top:16px}

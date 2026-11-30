@@ -1,5 +1,8 @@
 const itemPage = document.querySelector('#item');
 const record = document.querySelector('#item-record');
+const feature = document.querySelector('#item-feature');
+const details = document.createElement('div');
+feature.after(details);
 const recordNav = itemPage.querySelector('.record-nav');
 const itemId = new URLSearchParams(location.search).get('id');
 const index = exhibits.findIndex(record => record.id === itemId);
@@ -25,16 +28,17 @@ function renderItem() {
   document.title = name + ' · RetroComp';
   document.querySelector('meta[name="description"]').content = local(item.history);
   itemPage.dataset.item = item.id;
-  record.innerHTML = `
-    ${catalogLink}
+  const hasEmulator = item.id === 'zx81';
+  const heading = `<p class="record-type">${metadata.join(' · ')}</p><h1>${name}</h1>`;
+  record.innerHTML = catalogLink + (hasEmulator ? `<header class="item-heading">${heading}</header>` : '');
+  details.innerHTML = `
     <article class="record-main">
       <figure class="record-picture">
         ${illustration(item)}
         <figcaption><span>${t.object} ${number(index)}</span>${t.detail}</figcaption>
       </figure>
       <div class="record-copy">
-        <p class="record-type">${metadata.join(' · ')}</p>
-        <h1>${name}</h1>
+        ${hasEmulator ? '' : heading}
         <p>${local(item.history)}</p>
         ${item.source ? `<a class="source" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${t.reference} · ${item.source[0]} ${icon('external')}</a>` : ''}
         ${item.note ? `<section class="record-note"><h2>${t.note}</h2><p>${local(item.note)}</p></section>` : ''}
@@ -49,9 +53,9 @@ function renderItem() {
       <a rel="prev" href="${objectRoute(previous)}"><span>${icon('arrow', 'back-arrow')} ${t.previous}</span>${local(previous.name)}</a>
       <a rel="next" href="${objectRoute(next)}"><span>${t.next} ${icon('arrow')}</span>${local(next.name)}</a>
     `;
-  if (item.id === 'zx81') {
+  if (hasEmulator) {
     import('./zx81/panel.js').then(({ showPanel }) => {
-      showPanel(document.querySelector('#item-feature'), language);
+      showPanel(feature, language);
     });
   }
 }
