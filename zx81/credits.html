@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZX81 emulator credits · RetroComp</title>
+<link rel="stylesheet" href="../styles.css">
+<main class="item-page record-copy">
+  <a class="catalog-link" href="../item.html?id=zx81">← Sinclair ZX81</a>
+  <h1>Emulator credits</h1>
+  <section class="record-note"><h2>Z80 and ZX81 hardware</h2>
+    <p>The JavaScript CPU and PAL scanline logic derive from Simon Holdsworth’s JtyOne port of Mike Wynne’s EightyOne, with Z80 work by Philip Kendall and other Fuse contributors. RetroComp adapted the CPU module and video loop and added the memory bus, local snapshot loader and exhibit controls.</p>
+    <ul class="related-list">
+      <li><a href="https://github.com/hammingweight/zx81-javascript-emulator/tree/7b11a9cb11baffea9240ee88876be875e1152c0a">Upstream source revision</a></li>
+      <li><a href="z80.js">Z80 source</a> · <a href="machine.js">Machine source</a> · <a href="keyboard.js">Keyboard source</a> · <a href="panel.js">Exhibit controls</a></li>
+    </ul>
+  </section>
+  <section class="record-note"><h2>Open81 ROM</h2>
+    <p>Copyright © 1981 Nine Tiles Networks Ltd. The 8,192-byte image is the improved production ZX81 ROM, distributed as Open81 under the GNU General Public License, version 2 or later. The corresponding source assembles with Pasmo using <code>pasmo --bin open81.asm zx81.rom</code>.</p>
+    <ul class="related-list">
+      <li><a href="https://github.com/mohrt/sz81/tree/3833cc210d11188a552b2b29474408687f1dcca4/open8x">Open81 upstream source</a></li>
+      <li><a href="zx81.rom" download>ROM binary</a> · <a href="open81.asm" download>Assembly source</a> · <a href="COPYING">GNU General Public License v2</a></li>
+    </ul>
+  </section>
+</main>
+</html>

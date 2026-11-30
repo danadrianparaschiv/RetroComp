@@ -186,3 +186,4 @@ dialog::backdrop {background:rgba(11,11,9,.76);backdrop-filter:blur(5px)}
   .index-button {font-size:11px;padding:7px}
 }
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important}}
+.record-nav[hidden] {display:none}

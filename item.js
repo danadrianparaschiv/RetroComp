@@ -1,4 +1,6 @@
 const itemPage = document.querySelector('#item');
+const record = document.querySelector('#item-record');
+const recordNav = itemPage.querySelector('.record-nav');
 const itemId = new URLSearchParams(location.search).get('id');
 const index = exhibits.findIndex(record => record.id === itemId);
 
@@ -8,7 +10,7 @@ function renderItem() {
   const item = exhibits[index];
   if (!item) {
     document.title = t.missing + ' · RetroComp';
-    itemPage.innerHTML = `<h1>${t.missing}</h1>${catalogLink}`;
+    record.innerHTML = `<h1>${t.missing}</h1>${catalogLink}`;
     return;
   }
 
@@ -23,7 +25,7 @@ function renderItem() {
   document.title = name + ' · RetroComp';
   document.querySelector('meta[name="description"]').content = local(item.history);
   itemPage.dataset.item = item.id;
-  itemPage.innerHTML = `
+  record.innerHTML = `
     ${catalogLink}
     <article class="record-main">
       <figure class="record-picture">
@@ -40,11 +42,18 @@ function renderItem() {
           <ul class="related-list">${related.map(record => `<li><a href="${objectRoute(record)}">${local(record.name)}</a></li>`).join('')}</ul>
         </section>` : ''}
       </div>
-    </article>
-    <nav class="record-nav" aria-label="${t.indexLabel}">
+    </article>`;
+  recordNav.hidden = false;
+  recordNav.setAttribute('aria-label', t.indexLabel);
+  recordNav.innerHTML = `
       <a rel="prev" href="${objectRoute(previous)}"><span>${icon('arrow', 'back-arrow')} ${t.previous}</span>${local(previous.name)}</a>
       <a rel="next" href="${objectRoute(next)}"><span>${t.next} ${icon('arrow')}</span>${local(next.name)}</a>
-    </nav>`;
+    `;
+  if (item.id === 'zx81') {
+    import('./zx81/panel.js').then(({ showPanel }) => {
+      showPanel(document.querySelector('#item-feature'), language);
+    });
+  }
 }
 
 initLanguage(renderItem);

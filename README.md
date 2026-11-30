@@ -11,6 +11,12 @@ An interactive concept for a black TROFAST display. Select a pictured object or 
 - Every record opens on its own page, for example [the ZX81 record](https://danadrianparaschiv.github.io/RetroComp/item.html?id=zx81). Existing `#object/<id>` bookmarks redirect to the corresponding page.
 - `item.html` and `item.js` provide the shared page layout. Use the stable catalog ID (`item.id` in the renderer) when adding features for a particular exhibit.
 
+## ZX81 emulator
+
+Start the emulator from the Sinclair ZX81 item page. It runs the improved production 8 KB ROM with the collection’s 16 KB RAM expansion. Select the screen to use a physical keyboard or tap the on-screen keys. **Load .p file** opens a local ZX81 program snapshot.
+
+The CPU, firmware credits, corresponding source and licenses are in [zx81/credits.html](zx81/credits.html). Run the ROM-level regression tests with Node 22.7 or later using `node --test tests/zx81.mjs`.
+
 ## Preview and publish
 
 Serve this directory with `python3 -m http.server 8000` and open [the local preview](http://localhost:8000/). The website uses plain HTML, CSS and JavaScript. GitHub Pages publishes the root of the `main` branch after each push.

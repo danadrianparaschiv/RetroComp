@@ -1,0 +1,24 @@
+.zx-panel {margin:0 0 42px;padding:28px 0 0;border-top:1px solid var(--rule)}
+.zx-panel h2 {font:400 clamp(32px,4vw,48px)/1.05 var(--serif);letter-spacing:-.025em}
+.zx-panel p {margin:10px 0;color:var(--muted);line-height:1.55}
+.zx-panel button {border:1px solid #686258;border-radius:3px;padding:8px 14px;color:var(--ink);background:#292823}
+.zx-panel button:hover,.zx-panel button[aria-pressed=true] {border-color:var(--amber);color:var(--amber)}
+.zx-panel .zx-start {margin-top:6px;background:#ebbb91;color:#201a16;border-color:#ebbb91;font-weight:600}
+.zx-panel .zx-start:hover {background:#f4caa9;color:#201a16}
+.zx-panel button:disabled {opacity:.65}
+.zx-console {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:clamp(18px,3vw,38px);margin-top:20px}
+.zx-panel [hidden] {display:none}
+.zx-console canvas {width:100%;height:auto;aspect-ratio:4/3;border:8px solid #36342f;border-radius:4px;background:#f4f4f4;image-rendering:pixelated}
+.zx-console canvas:focus-visible {outline:2px solid var(--amber);outline-offset:3px}
+.zx-input p:first-child {margin-top:0;color:var(--ink)}
+.zx-keys {margin:16px 0}
+.zx-keys > div {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:3px}
+.zx-keys button {padding:5px 0;font:600 clamp(10px,1.2vw,15px)/1.1 var(--mono);min-height:38px;touch-action:manipulation}
+.zx-keys small {display:block;font:500 clamp(7px,.65vw,10px)/1.4 var(--mono);color:var(--amber)}
+.zx-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.zx-modes,.zx-status {font-size:14px}
+.zx-panel .zx-status:empty {margin:0}
+@media (max-width:850px) {
+  .zx-console {grid-template-columns:minmax(0,1fr)}
+  .zx-console canvas {max-width:480px}
+}
