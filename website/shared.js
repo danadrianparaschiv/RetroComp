@@ -14,6 +14,7 @@ const ui = {
     recordsTitle: 'Reading the object notes',
     records: 'Each entry tells the history of the model and records what is known about the individual piece. System records link to their accessories and game cartridges. Some details, including the edition of Game & Watch: Ball, are still being checked.',
     guideTitle: 'The planned audio guide',
+    rightsTitle: 'Photographs and licensing', photoRights: 'Photographs by Dan Adrian Paraschiv. All rights reserved.', licenseLink: 'Project licenses',
     guide: 'The physical display is designed to have a Romanian and English voice guide. Visitors would press a talk button and speak into a HyperX QuadCast S. A Raspberry Pi 5 would handle the conversation, with replies played through a Google Home Mini.',
     missing: 'Object not found', nav: 'Main navigation', language: 'Language'
   },
@@ -32,6 +33,7 @@ const ui = {
     recordsTitle: 'Cum se citesc fișele',
     records: 'Fiecare fișă prezintă istoria modelului și detaliile cunoscute despre exemplar. Fișele sistemelor includ legături către accesoriile și cartușele de joc aferente. Unele detalii, inclusiv ediția jocului Game & Watch: Ball, urmează să fie confirmate.',
     guideTitle: 'Ghidul audio propus',
+    rightsTitle: 'Fotografii și licențe', photoRights: 'Fotografii de Dan Adrian Paraschiv. Toate drepturile rezervate.', licenseLink: 'Licențele proiectului',
     guide: 'Proiectul vitrinei fizice include un ghid vocal în română și engleză. Vizitatorii ar apăsa un buton pentru a vorbi la un microfon HyperX QuadCast S. Un Raspberry Pi 5 ar gestiona conversația, iar răspunsurile s-ar auzi printr-un Google Home Mini.',
     missing: 'Obiectul nu a fost găsit', nav: 'Navigare principală', language: 'Limbă'
   }

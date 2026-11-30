@@ -9,6 +9,10 @@ RetroComp is a bilingual retro-computing exhibit. The physical display has two m
 | [Explore the collection](https://danadrianparaschiv.github.io/RetroComp/) | 19 item pages with specifications, launch prices, manuals, and a ZX81 emulator |
 | [Work on the website](website/) | Static site source, catalog editing instructions, local preview, and Pages deployment |
 
+## Licensing
+
+RetroComp’s original code is available under the [MIT License](website/LICENSE-MIT.txt). The original cabinet instructions, diagrams, and drawings are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Photographs by Dan Adrian Paraschiv are © Dan Adrian Paraschiv, all rights reserved, including when embedded in a plan. See the [license map](LICENSE) for scope and third-party notices.
+
 ## Contributing files
 
 Use the stable website item ID when adding a guide entry or an item photograph. The guide currently covers seven exhibits. Keep cabinet assembly photos with the build guide and reviewed item photos with the website assets.

@@ -6,6 +6,8 @@
 **Project:** Conversational bilingual audio guide for a black IKEA TROFAST retro-computer and console display\
 **Companion:** [Voice guide design](../guide/design.md)
 
+Original cabinet plans © Dan Adrian Paraschiv, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photographs by Dan Adrian Paraschiv are all rights reserved.
+
 ## 1. Objective and agreed configuration
 
 Build a compact audio guide that can hear visitors speaking **Romanian or English**, answer through a speaker, and eventually react to the exhibit a visitor selects. The first version is intentionally **cloud-assisted**, not a locally hosted LLM.

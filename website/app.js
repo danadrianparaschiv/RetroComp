@@ -37,7 +37,8 @@ function aboutPanel() {
   const t = ui[language];
   panelLabel.textContent = t.aboutLabel;
   return `<section class="panel-content about-content"><h2 id="panel-title">${t.aboutTitle}</h2>
-    <p>${t.about}</p><h3>${t.recordsTitle}</h3><p>${t.records}</p><h3>${t.guideTitle}</h3><p>${t.guide}</p></section>`;
+    <p>${t.about}</p><h3>${t.recordsTitle}</h3><p>${t.records}</p><h3>${t.guideTitle}</h3><p>${t.guide}</p>
+    <h3>${t.rightsTitle}</h3><p>${t.photoRights} <a href="https://github.com/danadrianparaschiv/RetroComp/blob/main/LICENSE">${t.licenseLink}</a></p></section>`;
 }
 
 function renderRoute() {
