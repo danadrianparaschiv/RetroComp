@@ -1,0 +1,33 @@
+RetroComp licensing
+
+Original software — MIT
+The MIT License applies to RetroComp's original software, including the
+voice guide, website code, tests, and build scripts. The copyright notice
+and full license are in website/LICENSE-MIT.txt. Existing component
+licenses take precedence for the files they cover.
+
+Original cabinet plans — CC BY 4.0
+Dan Adrian Paraschiv licenses the original cabinet instructions, diagrams,
+and drawings in display/cabinet/ under Creative Commons Attribution 4.0
+International. When sharing the plans or an adaptation, credit the creator,
+link to the license, and indicate any changes.
+
+Suggested credit: RetroComp cabinet plans by Dan Adrian Paraschiv,
+https://github.com/danadrianparaschiv/RetroComp/tree/main/display/cabinet
+License: https://creativecommons.org/licenses/by/4.0/
+Full terms: LICENSES/CC-BY-4.0.txt
+
+Photographs — all rights reserved
+Photographs by Dan Adrian Paraschiv, wherever they appear in RetroComp:
+© Dan Adrian Paraschiv. All rights reserved. This includes photographs
+embedded in the cabinet plans, documentation, or website. They are
+excluded from both licenses above. For reuse beyond what applicable law
+permits, obtain permission from the photographer.
+
+Other materials
+The ZX81 emulator and firmware have their own notices in
+website/zx81/credits.html and website/zx81/COPYING. The bundled fonts
+retain the SIL Open Font License 1.1 notices in website/assets/type/.
+Third-party manuals and other third-party materials retain their
+respective terms. Catalog prose and website artwork, including the cabinet
+illustration, fall outside the two project license grants.
