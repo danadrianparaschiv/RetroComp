@@ -12,6 +12,14 @@ const exhibits = [
   },
   {
     id: 'zx-spectrum', artCell: 1, inventoryId: 'RET-002', name: 'Sinclair ZX Spectrum', year: '1982',
+    photos: [
+      ['front-01', 'Rubber keyboard and rainbow stripe seen from above', 'Tastatura cu taste de cauciuc și dunga multicoloră, văzute de sus'],
+      ['front-02', 'Low front view of the Spectrum with its box behind it', 'Spectrum văzut din față, de la nivelul tastaturii, cu ambalajul în spate'],
+      ['rear-ports', 'Rear panel with the expansion connector, cassette sockets and TV output', 'Panoul din spate cu conectorul de extensie, mufele pentru casetofon și ieșirea TV'],
+      ['underside-label', 'Underside with the serial number and warranty stickers', 'Partea inferioară cu numărul de serie și etichetele de garanție'],
+      ['box-front', 'Front of the box with the gold Sinclair logo and Spectrum illustration', 'Fața cutiei cu sigla aurie Sinclair și ilustrația calculatorului Spectrum'],
+      ['box-back', 'Back of the box with a diagram of the Spectrum and its peripherals', 'Spatele cutiei cu schema calculatorului Spectrum și a perifericelor']
+    ],
     category: ['Home computer', 'Calculator personal'],
     history: [
       'The rainbow in the corner of the Spectrum’s case hinted at what it could put on a television screen. Sinclair’s 48K model paired a compact keyboard with colour graphics and loaded software from cassette.',
