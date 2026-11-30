@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151513">
+  <meta name="description" content="Explore the RetroComp collection of vintage computers, game consoles, modern recreations, accessories and game cartridges.">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/cabinet-shelves.jpg" as="image">
+  <link rel="preload" href="./assets/type/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <title>Collection object · RetroComp</title>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  </svg>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="RetroComp"><img src="./assets/mark.svg" width="35" height="35" alt="">RetroComp</a>
+    <nav aria-label="Main navigation" id="main-nav">
+      <a href="./" class="nav-link" data-ui="cabinetNav">Cabinet</a>
+      <a href="./#about" class="nav-link" data-ui="aboutNav">About</a>
+    </nav>
+    <div class="languages" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="false">RO</button>
+    </div>
+  </header>
+  <main class="item-page" id="item"></main>
+  <noscript><p class="no-js">Enable JavaScript to read this object record. Activați JavaScript pentru a citi fișa obiectului.</p></noscript>
+  <script src="./catalog.js" defer></script>
+  <script src="./shared.js" defer></script>
+  <script src="./item.js" defer></script>
+</body>
+</html>
