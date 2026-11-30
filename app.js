@@ -1,5 +1,6 @@
 const ui = {
   en: {
+    yearUnconfirmed: 'year unconfirmed',
     cabinetNav: 'Cabinet', aboutNav: 'About', kicker: 'Interactive exhibition',
     title: 'The Retro<br><em>Cabinet<span>.</span></em>', page: 'The Retro Cabinet',
     introduction: 'A personal collection of home computers, game consoles and their modern revivals.',
@@ -17,6 +18,7 @@ const ui = {
     nav: 'Main navigation', language: 'Language'
   },
   ro: {
+    yearUnconfirmed: 'an neconfirmat',
     cabinetNav: 'Vitrină', aboutNav: 'Despre', kicker: 'Expoziție interactivă',
     title: 'Vitrina<br><em>retro<span>.</span></em>', page: 'Vitrina retro',
     introduction: 'O colecție personală de calculatoare, console de jocuri și recreări moderne ale acestora.',
@@ -61,7 +63,7 @@ function drawObjects() {
     <li><a class="object" href="${objectRoute(item)}">
       ${illustration(item)}
       <span class="marker" aria-hidden="true">${number(i)}</span>
-      <span class="shelf-label">${local(item.name)}</span>
+      <span class="shelf-label">${local(item.name)} (${item.year || ui[language].yearUnconfirmed})</span>
     </a></li>`).join('');
 }
 
