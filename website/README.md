@@ -27,3 +27,27 @@ For the first deployment from this layout, select **Settings → Pages → Build
 ## Cabinet artwork
 
 ImageGen produced the illustrated compartments. The two PlayStation controllers share a model illustration and the three unidentified Famicom cartridges use the same unlabelled cartridge illustration. Each physical item has its own label and destination.
+
+## Bilingual text guide
+
+Open **Guide / Ghid** on the cabinet or any item page. The selected item comes from the rendered catalog record. Starter questions read the website catalog directly. Free-text questions go to a small Node service which reads the same `website/catalog.js` and `website/item-references.js`, including specifications, prices and specimen notes. The visitor can switch between Romanian and English in the conversation. Replies link to the relevant catalog pages.
+
+### Local preview
+
+From the repository root, serve the website with `python3 -m http.server 8000 --directory website`. In another terminal, with `OPENAI_API_KEY` set in the server environment, run `node guide-api/server.mjs` (Node 22.7+). Open the site at `http://localhost:8000`. The client uses port 8787 for the local API. Starter answers also work with the static server alone.
+
+### GitHub Pages
+
+Run `node guide-api/server.mjs` as a single Node service on an HTTPS host, deploying the repository so the service can read the website catalogs. Set these server environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Server-side secret for the OpenAI Responses API. |
+| `GUIDE_ORIGINS` | Allowed browser origins, comma-separated. Use `https://danadrianparaschiv.github.io` for the current site. |
+| `PORT` | HTTP port supplied by the host. Defaults to 8787. |
+| `GUIDE_MODEL` | Defaults to `gpt-5.4-mini`. Overrides must support Responses structured outputs and low reasoning effort. |
+| `GUIDE_DAILY_LIMIT` | Maximum provider calls per UTC day per running process. Defaults to 200. This counter resets on restart. |
+
+Set the GitHub Actions **repository variable** `GUIDE_API_URL` to the public endpoint, including `/api/guide`, and run the Collection website workflow. Deploy the API from the same revision whenever catalog data changes. With the variable empty, Pages offers the catalog starter questions and indicates that live chat is offline.
+
+Free-text submissions send the question, selected item, site language and up to four previous exchanges to OpenAI alongside the public catalog. The guide keeps conversation history in page memory, sets `store: false` on provider requests, and does not log questions or replies. Run the backend regression tests with `node --test guide-api/guide.test.mjs`.

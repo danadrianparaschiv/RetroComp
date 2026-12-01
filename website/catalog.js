@@ -172,3 +172,6 @@ const exhibits = [
     history: ['The game title, producer and release year of this cartridge are still unidentified.', 'Titlul jocului, producătorul și anul lansării acestui cartuș urmează să fie identificate.']
   }))
 ];
+
+// The text guide backend reads the same records as the static site.
+if (typeof module !== 'undefined') module.exports = exhibits;

@@ -1,7 +1,7 @@
 const ui = {
   en: {
     yearUnconfirmed: 'year unconfirmed',
-    cabinetNav: 'Cabinet', aboutNav: 'About', kicker: 'Interactive exhibition',
+    guideNav: 'Guide', cabinetNav: 'Cabinet', aboutNav: 'About', kicker: 'Interactive exhibition',
     title: 'The Retro<br><em>Cabinet<span>.</span></em>', page: 'The Retro Cabinet',
     introduction: 'A personal collection of home computers, game consoles and their modern revivals.',
     systems: 'Systems', accessories: 'Accessories and cartridges', system: 'System',
@@ -20,7 +20,7 @@ const ui = {
   },
   ro: {
     yearUnconfirmed: 'an neconfirmat',
-    cabinetNav: 'Vitrină', aboutNav: 'Despre', kicker: 'Expoziție interactivă',
+    guideNav: 'Ghid', cabinetNav: 'Vitrină', aboutNav: 'Despre', kicker: 'Expoziție interactivă',
     title: 'Vitrina<br><em>retro<span>.</span></em>', page: 'Vitrina retro',
     introduction: 'O colecție personală de calculatoare, console de jocuri și recreări moderne ale acestora.',
     systems: 'Sisteme', accessories: 'Accesorii și cartușe', system: 'Sistem',

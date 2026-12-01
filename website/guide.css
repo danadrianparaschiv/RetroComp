@@ -1,0 +1,33 @@
+#open-guide {padding:0;color:var(--amber)}
+.guide-panel {width:min(92vw,540px)}
+.guide-panel[open] {display:flex;flex-direction:column}
+.guide-head,.guide-form {flex:none;padding:20px 24px}
+.guide-head {display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.guide-head .eyebrow {color:var(--amber);margin:0 0 6px}
+.guide-head h2 {margin:0;font:normal 36px/1.05 var(--serif)}
+.guide-close {font-size:26px;line-height:1;width:40px;height:40px;color:var(--muted)}
+.guide-close:hover {color:var(--amber)}
+.guide-scroll {padding:18px 24px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.guide-starters {display:flex;flex-wrap:wrap;gap:8px}
+.guide-starters button,.guide-message a {padding:8px 11px;border:1px solid #625748;border-radius:4px;color:var(--amber);font-size:14px;text-align:left}
+.guide-starters button:hover,.guide-message a:hover {background:#332d26}
+.guide-log:not(:empty) {margin-bottom:20px}
+.guide-message {margin:0 0 16px}
+.guide-message strong,.guide-form label {font-size:13px;font-weight:600;color:var(--amber)}
+.guide-message.you {border-left:2px solid #625748;padding-left:12px}
+.guide-message.you strong {color:var(--muted)}
+.guide-message p {margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.guide-message a {display:inline-block;margin:5px 5px 0 0}
+.guide-form {border-top:1px solid var(--rule)}
+.guide-compose {display:flex;gap:8px;margin:6px 0}
+.guide-compose input {min-width:0;flex:1;background:var(--paper);color:var(--ink);font:inherit;border:1px solid #655f53;border-radius:3px;padding:10px}
+.guide-compose button {border-radius:3px;background:var(--amber);color:#211c15;font-weight:600;padding:8px 14px}
+.guide-offline,.guide-status,.guide-form small {color:var(--muted);font-size:13px;line-height:1.5}
+.guide-offline {margin:0 0 14px}
+.guide-status {margin:0;padding:0 24px 12px}
+.guide-panel p:empty {display:none}
+.guide-panel button:disabled {opacity:.55;cursor:wait}
+@media (max-width:500px) {
+  .guide-head,.guide-form,.guide-scroll {padding:15px}
+  .guide-head h2 {font-size:30px}
+}

@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'website/**'
+      - 'guide-api/**'
       - '.github/workflows/pages.yml'
   push:
     branches: [main]
     paths:
       - 'website/**'
+      - 'guide-api/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,8 +29,24 @@ jobs:
           node-version: '24'
       - name: Test the ZX81 emulator
         run: node --test website/tests/zx81.mjs
+      - name: Test the text guide
+        run: node --test guide-api/guide.test.mjs
       - name: Prepare public site files
         run: rsync -a --exclude=/README.md --exclude=/tests/ website/ "$RUNNER_TEMP/pages/"
+      - name: Configure the public guide endpoint
+        if: vars.GUIDE_API_URL != ''
+        env:
+          GUIDE_API_URL: ${{ vars.GUIDE_API_URL }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const url = new URL(process.env.GUIDE_API_URL);
+          if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
+            throw new Error('GUIDE_API_URL must be a public HTTPS endpoint');
+          writeFileSync(join(process.env.RUNNER_TEMP, 'pages/guide-config.js'),
+            'const guideApiUrl = ' + JSON.stringify(url.href) + ';\n');
+          JS
       - name: Upload the Pages site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

@@ -9,6 +9,7 @@
   <link rel="preload" href="./assets/cabinet-print.webp?v=2" as="image">
   <link rel="preload" href="./assets/type/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=cabinet-print-2">
+  <link rel="stylesheet" href="./guide.css">
   <title>Collection object · RetroComp</title>
 </head>
 <body>
@@ -21,6 +22,7 @@
     <nav aria-label="Main navigation" id="main-nav">
       <a href="./" class="nav-link" data-ui="cabinetNav">Cabinet</a>
       <a href="./#about" class="nav-link" data-ui="aboutNav">About</a>
+      <button type="button" class="nav-link" id="open-guide" aria-haspopup="dialog" data-ui="guideNav">Guide</button>
     </nav>
     <div class="languages" role="group" aria-label="Language">
       <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -39,5 +41,7 @@
   <script src="./item-references.js?v=launch-prices-1" defer></script>
   <script src="./gallery.js" defer></script>
   <script src="./item.js?v=item-photos-1" defer></script>
+  <script src="./guide-config.js" defer></script>
+  <script src="./guide.js" defer></script>
 </body>
 </html>

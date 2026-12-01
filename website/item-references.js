@@ -319,3 +319,6 @@ function renderReferences(entry, specsOpen) {
     <ul class="document-links">${entry.manuals.map(([id, lang]) => `<li>${sourceLink(id, lang)}</li>`).join('')}</ul>
   </section>`;
 }
+
+// The text guide backend reads the same records as the static site.
+if (typeof module !== 'undefined') module.exports = { itemReferences, sources };
