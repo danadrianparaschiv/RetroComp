@@ -101,6 +101,13 @@ const exhibits = [
   },
   {
     id: 'c64dtv', artCell: 6, inventoryId: 'RET-007', name: 'Commodore 64 Direct-to-TV (C64DTV)', year: '2004',
+    photos: [
+      ['front', 'C64DTV joystick with two red fire buttons and the C64 badge', 'Joystickul C64DTV cu cele două butoane roșii de foc și sigla C64'],
+      ['tv-connection', 'Joystick connected to the front of a CRT television with yellow and white plugs', 'Joystickul conectat la mufele frontale ale unui televizor cu tub catodic prin fișele galbenă și albă'],
+      ['control-buttons', 'Buttons A to D above the power switch', 'Butoanele de la A la D deasupra comutatorului de alimentare'],
+      ['fire-buttons', 'Side view of the two large fire buttons and the smaller red controls', 'Vedere laterală a celor două butoane mari de foc și a butoanelor roșii mai mici'],
+      ['underside', 'Underside with the battery cover and four round feet', 'Partea inferioară cu capacul compartimentului pentru baterii și cele patru piciorușe rotunde']
+    ],
     category: ['Plug-and-play system', 'Sistem plug-and-play'],
     history: [
       'Jeri Ellsworth designed the Commodore 64-compatible hardware inside this joystick for Mammoth Toys / Toy:Lobster. The joystick houses the entire gaming system and connects directly to a television.',
