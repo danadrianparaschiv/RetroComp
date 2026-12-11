@@ -164,6 +164,17 @@ const exhibits = [
     source: ['Nintendo · Iwata Asks', 'https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4/']
   },
   {
+    id: 'wii', artwork: 'wii.webp', inventoryId: 'RET-013', name: 'Nintendo Wii', year: '2006',
+    category: ['Game console', 'Consolă de jocuri'],
+    history: [
+      'In Wii Sports bowling, you held the Wii Remote like a bowling ball, swung your arm and released a button to let the ball go. That familiar gesture showed how Nintendo’s 2006 console could turn a living room into a bowling alley.',
+      'La bowling în Wii Sports, țineai telecomanda Wii Remote ca pe o bilă, balansai brațul și eliberai un buton pentru a lansa bila. Cu acest gest familiar, consola lansată de Nintendo în 2006 transforma sufrageria într-o sală de bowling.'
+    ],
+    note: ['The model number and working condition of this Wii are unconfirmed. The illustration, specifications and manuals describe the original RVL-001.',
+      'Modelul exact și starea de funcționare a consolei din colecție urmează să fie verificate. Ilustrația, specificațiile și manualele prezintă modelul original RVL-001.'],
+    source: ['Nintendo · Wii Sports', 'https://www.nintendo.com/en-gb/Games/Wii/Wii-Sports-283971.html']
+  },
+  {
     id: 'zx81-ram', artCell: 10, system: 'zx81', name: ['ZX81 16 KB RAM expansion', 'Extensie RAM de 16 KB pentru ZX81'], year: '1981',
     category: ['Accessory', 'Accesoriu'],
     history: [

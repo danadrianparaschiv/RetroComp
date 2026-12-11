@@ -40,6 +40,12 @@ const sources = {
   dk52Archive: ['Game & Watch · Vertical Multi Screen DK-52', 'https://gameandwatch.ru/donkey-kong/'],
   dk52Price: ['Game & Watch · DK-52 ドンキーコング', 'https://www.eonet.ne.jp/~sugidown/C2_19.htm'],
   dk52Book: ['Nintendo · Donkey Kong Multi Screen (DK-52)', 'https://gameandwatch.ru/wp-content/uploads/manual/game_watch/Donkey-Kong_dk-52_Manual_eng.pdf'],
+  wii: ['Nintendo · Wii 本体', 'https://www.nintendo.co.jp/wii/console/index.html'],
+  wiiSpecs: ['Nintendo · Wii 取扱説明書', 'https://www.nintendo.co.jp/wii/support/pdf/wiimanual_setup.pdf#page=36'],
+  wiiHardware: ['Rodrigo Copetti · Wii Architecture', 'https://www.copetti.org/writings/consoles/wii/'],
+  wiiPrice: ['Nintendo · Wii 発売 (2006)', 'https://www.nintendo.co.jp/corporate/release/2006/060914.html'],
+  wiiSetup: ['Nintendo · Wii Operations Manual — System Setup', 'https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/WiiOpMn_EN_setup'],
+  wiiChannels: ['Nintendo · Wii Operations Manual — Channels and Settings', 'https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/WiiChEng'],
   ballBook: ['Nintendo · Electronic Game & Watch Ball (AC-01)', 'https://gameandwatch.ru/wp-content/uploads/manual/game_watch/Ball_Silver_Series_Manual_GNW.pdf']
 };
 
@@ -313,6 +319,28 @@ const itemReferences = {
       power:['Two LR44 button cells','Două baterii tip pastilă LR44'],
       size:['115 × 73 × 23 mm closed, 115 × 143 × 25 mm open','115 × 73 × 23 mm închis, 115 × 143 × 25 mm deschis']
     }, refs:['dk52','dk52Archive','dk52Book'], manuals:[['dk52Book','EN']]
+  },
+  wii: {
+    price: {
+      text:['Nintendo launched the Wii in Japan on 2 December 2006 at ¥25,000, including tax.',
+        'Nintendo a lansat consola Wii în Japonia pe 2 decembrie 2006, la prețul de 25.000 de yeni, cu taxe incluse.'],
+      refs:['wiiPrice']
+    },
+    specs: {
+      model:['Nintendo Wii · RVL-001 (reference model)','Nintendo Wii · RVL-001 (model de referință)'],
+      cpu:'IBM PowerPC Broadway · 729 MHz',
+      ram:'24 MB 1T-SRAM + 64 MB GDDR3',
+      memory:['512 MB internal flash storage, SD card slot','Memorie flash internă de 512 MB, slot pentru card SD'],
+      video:['Hollywood graphics at 243 MHz, up to 480p via component cable','Procesor grafic Hollywood la 243 MHz, până la 480p prin cablu video pe componente'],
+      sound:['Stereo, Dolby Pro Logic II in supported games','Stereo, Dolby Pro Logic II în jocurile compatibile'],
+      controls:['Up to four Wii Remotes, Nunchuk and Sensor Bar','Până la patru telecomenzi Wii Remote, Nunchuk și bară de senzori'],
+      media:['12 cm Wii discs and 8 cm Nintendo GameCube discs','Discuri Wii de 12 cm și Nintendo GameCube de 8 cm'],
+      ports:['Wi-Fi 802.11b/g, Bluetooth, two USB ports, AV Multi Out, Sensor Bar, four GameCube controller ports and two GameCube memory card slots',
+        'Wi-Fi 802.11b/g, Bluetooth, două porturi USB, AV Multi Out, conector pentru bara de senzori, patru porturi pentru controlere GameCube și două sloturi pentru carduri de memorie GameCube'],
+      power:['External adapter, 12 V DC, 3.7 A','Alimentator extern, 12 V c.c., 3,7 A'],
+      size:['44 × 215.4 × 157 mm upright','44 × 215,4 × 157 mm în poziție verticală'],
+      weight:['About 1.2 kg','Aproximativ 1,2 kg']
+    }, refs:['wii','wiiSpecs','wiiHardware','wiiSetup','wiiChannels'], manuals:[['wiiSetup','EN'],['wiiChannels','EN']]
   },
   'famicom-controller-1': {
     price: famicomControllerPrice,

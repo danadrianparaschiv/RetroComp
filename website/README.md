@@ -2,7 +2,7 @@
 
 [Explore the cabinet](https://danadrianparaschiv.github.io/RetroComp/)
 
-An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. The catalog includes all twelve systems, six accessories and three game cartridges. Each peripheral and cartridge links to its system.
+An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. The catalog includes all thirteen systems, six accessories and three game cartridges. Each peripheral and cartridge links to its system.
 
 ## Working on the display
 
