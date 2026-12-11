@@ -32,6 +32,14 @@ const sources = {
   ps: ['Sony Interactive Entertainment · PlayStation Classic', 'https://sonyinteractive.com/en/press-releases/2018/sony-interactive-entertainment-announces-playstationclassic-available-globally-from-december-3/'],
   psBook: ['Sony · PlayStation Classic Instruction Manual (SCPH-1000R)', 'https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps-classic/SCPH-1000R_PS%20Classic_IM%24en.pdf'],
   psBookRo: ['Sony · PlayStation Classic — Manual de instrucțiuni (SCPH-1000R)', 'https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps-classic/RO%20PlayStation%20Classic%20Instruction%20Manual_Web.pdf'],
+  gameBoy: ['Nintendo · Game Boy', 'https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy/Game-Boy-627031.html'],
+  gameBoyHardware: ['Rodrigo Copetti · Game Boy Architecture', 'https://www.copetti.org/writings/consoles/game-boy/'],
+  gameBoyPrice: ['GAME Watch · Game Boy 35th anniversary', 'https://game.watch.impress.co.jp/docs/kikaku/1585845.html'],
+  gameBoyBook: ['Nintendo · Game Boy Owner’s Manual', 'https://archive.org/download/nintendo-game-boy-usa/nintendo-game-boy-usa.pdf'],
+  dk52: ['Museums Victoria · Nintendo Donkey Kong, Model DK-52', 'https://collections.museumsvictoria.com.au/items/2095501'],
+  dk52Archive: ['Game & Watch · Vertical Multi Screen DK-52', 'https://gameandwatch.ru/donkey-kong/'],
+  dk52Price: ['Game & Watch · DK-52 ドンキーコング', 'https://www.eonet.ne.jp/~sugidown/C2_19.htm'],
+  dk52Book: ['Nintendo · Donkey Kong Multi Screen (DK-52)', 'https://gameandwatch.ru/wp-content/uploads/manual/game_watch/Donkey-Kong_dk-52_Manual_eng.pdf'],
   ballBook: ['Nintendo · Electronic Game & Watch Ball (AC-01)', 'https://gameandwatch.ru/wp-content/uploads/manual/game_watch/Ball_Silver_Series_Manual_GNW.pdf']
 };
 
@@ -270,6 +278,41 @@ const itemReferences = {
     }, refs:['ballBook'], manuals:[['ballBook','EN']],
     note:['Reference for the original Nintendo AC-01. The “Colour Screen” packaging does not identify this reissue well enough to match its own manual.',
       'Manual de referință pentru modelul original Nintendo AC-01. Inscripția „Colour Screen” nu identifică suficient această reeditare pentru a-i atribui un manual propriu.']
+  },
+  'game-boy': {
+    price: {
+      text:['Nintendo launched the Game Boy in Japan on 21 April 1989 at ¥12,500.',
+        'Nintendo a lansat consola Game Boy în Japonia pe 21 aprilie 1989, la prețul de 12.500 de yeni.'],
+      refs:['gameBoyPrice']
+    },
+    specs: {
+      model:'Nintendo Game Boy · DMG-01',
+      cpu:['Sharp SM83, 8-bit, approximately 4.19 MHz','Sharp SM83, 8 biți, aproximativ 4,19 MHz'],
+      ram:['8 KB work RAM and 8 KB video RAM','8 KB de memorie de lucru și 8 KB de memorie video'],
+      video:['160 × 144 pixel monochrome LCD, four shades','Ecran LCD monocrom de 160 × 144 pixeli, patru nuanțe'],
+      sound:['Four channels, built-in speaker and stereo headphone output','Patru canale, difuzor încorporat și ieșire stereo pentru căști'],
+      controls:['Directional pad, A, B, SELECT and START','Cruce direcțională, A, B, SELECT și START'],
+      media:['Interchangeable Game Pak cartridges','Cartușe Game Pak interschimbabile'],
+      ports:['Game Link, headphones and external power','Game Link, căști și alimentare externă'],
+      power:['Four AA batteries, about 15 hours of play','Patru baterii AA, aproximativ 15 ore de joc'],
+      size:'90 × 32 × 148 mm', weight:['About 300 g with batteries','Aproximativ 300 g cu baterii']
+    }, refs:['gameBoy','gameBoyHardware','gameBoyBook'], manuals:[['gameBoyBook','EN']]
+  },
+  'donkey-kong': {
+    price: {
+      text:['The Multi Screen edition of Donkey Kong launched in Japan on 3 June 1982 at ¥6,000.',
+        'Ediția Multi Screen a jocului Donkey Kong a apărut în Japonia pe 3 iunie 1982, la prețul de 6.000 de yeni.'],
+      refs:['dk52Price']
+    },
+    specs: {
+      model:'Nintendo Game & Watch · DK-52', edition:'Multi Screen',
+      type:['Orange folding handheld with a clock and alarm','Joc portabil cu carcasă portocalie pliabilă, ceas și alarmă'],
+      video:['Two vertically stacked segmented LCDs','Două ecrane LCD cu segmente, dispuse unul deasupra celuilalt'],
+      controls:['Directional pad, START/JUMP, GAME A, GAME B, TIME and ALARM','Cruce direcțională, START/JUMP, GAME A, GAME B, TIME și ALARM'],
+      media:['Built-in Donkey Kong game with two difficulty settings','Jocul Donkey Kong integrat, cu două niveluri de dificultate'],
+      power:['Two LR44 button cells','Două baterii tip pastilă LR44'],
+      size:['115 × 73 × 23 mm closed, 115 × 143 × 25 mm open','115 × 73 × 23 mm închis, 115 × 143 × 25 mm deschis']
+    }, refs:['dk52','dk52Archive','dk52Book'], manuals:[['dk52Book','EN']]
   },
   'famicom-controller-1': {
     price: famicomControllerPrice,

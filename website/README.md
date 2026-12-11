@@ -2,13 +2,13 @@
 
 [Explore the cabinet](https://danadrianparaschiv.github.io/RetroComp/)
 
-An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. The catalog includes all ten systems, six accessories and three game cartridges. Each peripheral and cartridge links to its system.
+An interactive concept for a black TROFAST display. Select a pictured object or open the object index to read the exhibit notes in English or Romanian. The cabinet is an illustration of the proposed arrangement. The catalog includes all twelve systems, six accessories and three game cartridges. Each peripheral and cartridge links to its system.
 
 ## Working on the display
 
 - Edit `catalog.js` to update model histories, references, inventory notes and illustrations. Each pair of translations is ordered English, then Romanian.
 - Edit `item-references.js` for full specifications, original retail prices, manual links, and their sources in both languages.
-- Each system has a clickable cabinet compartment. Records with a parent `system` appear in the full catalog and link to their system. Each record’s `artCell` selects one square of `assets/cabinet-print.webp`, numbered from zero across each row of the 4 × 4 image.
+- Each system has a clickable cabinet compartment. Records with a parent `system` appear in the full catalog and link to their system. For individual illustrations, set `artwork` to the square image filename in `assets/`. For the shared illustration, `artCell` selects one square of `assets/cabinet-print.webp`, numbered from zero across each row of the 4 × 4 image.
 - Every record opens on its own page, for example [the ZX81 record](https://danadrianparaschiv.github.io/RetroComp/item.html?id=zx81). Existing `#object/<id>` bookmarks redirect to the corresponding page.
 - `item.html` and `item.js` provide the shared page layout. Use the stable catalog ID (`item.id` in the renderer) when adding features for a particular exhibit.
 

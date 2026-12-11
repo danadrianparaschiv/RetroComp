@@ -145,6 +145,25 @@ const exhibits = [
     source: ['Nintendo', 'https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html']
   },
   {
+    id: 'game-boy', artwork: 'game-boy.webp', inventoryId: 'RET-011', name: 'Nintendo Game Boy (DMG-01)', year: '1989',
+    category: ['Handheld console', 'Consolă portabilă'],
+    history: [
+      'The original Game Boy let players swap games by sliding a cartridge into the back. With a Game Link cable, two players could connect their handhelds for a head-to-head game of Tetris, each with a separate screen.',
+      'La primul Game Boy, jucătorii schimbau jocul introducând un alt cartuș în partea din spate a consolei. Cu un cablu Game Link, doi jucători își puteau conecta consolele pentru o partidă de Tetris, fiecare pe propriul ecran.'
+    ],
+    source: ['Nintendo', 'https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy/Game-Boy-627031.html']
+  },
+  {
+    id: 'donkey-kong', artwork: 'donkey-kong.webp', inventoryId: 'RET-012', name: 'Nintendo Game & Watch: Donkey Kong', year: '1982',
+    category: ['Handheld electronic game', 'Joc electronic portabil'],
+    history: [
+      'The climb through Donkey Kong’s construction site starts on the lower screen and continues on the upper one. Nintendo designed a flat, cross-shaped directional pad for the folding case. A year later, the same idea appeared on the Famicom controller.',
+      'În Donkey Kong, urcușul pe schelele șantierului începe pe ecranul de jos și continuă pe cel de sus. Pentru carcasa pliabilă, Nintendo a creat un buton direcțional plat, în formă de cruce. Un an mai târziu, aceeași soluție a apărut pe controlerul Famicom.'
+    ],
+    note: ['The orange DK-52 in the collection is in working order.', 'Exemplarul portocaliu DK-52 din colecție este funcțional.'],
+    source: ['Nintendo · Iwata Asks', 'https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4/']
+  },
+  {
     id: 'zx81-ram', artCell: 10, system: 'zx81', name: ['ZX81 16 KB RAM expansion', 'Extensie RAM de 16 KB pentru ZX81'], year: '1981',
     category: ['Accessory', 'Accesoriu'],
     history: [

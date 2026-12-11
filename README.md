@@ -6,7 +6,7 @@ RetroComp is a bilingual retro-computing exhibit. The physical display has two m
 | --- | --- |
 | [Build the cabinet](display/cabinet/) | Proposed TROFAST layout, parts list, audio hardware, wiring, and assembly checks |
 | [Run the voice guide](display/guide/) | Python application, Mac bench setup, tests, and the proposed Raspberry Pi installation |
-| [Explore the collection](https://danadrianparaschiv.github.io/RetroComp/) | 19 item pages with specifications, launch prices, manuals, and a ZX81 emulator |
+| [Explore the collection](https://danadrianparaschiv.github.io/RetroComp/) | 21 item pages with specifications, launch prices, manuals, and a ZX81 emulator |
 | [Work on the website](website/) | Static site source, catalog editing instructions, local preview, and Pages deployment |
 
 ## Licensing

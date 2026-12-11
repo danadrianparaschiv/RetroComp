@@ -50,6 +50,9 @@ const objectRoute = item => './item.html?id=' + encodeURIComponent(item.id);
 
 // Background percentages align each square with its cell in the four-column artwork.
 function illustration(item) {
+  if (item.artwork) {
+    return `<img class="shelf-art" alt="" src="./assets/${item.artwork}">`;
+  }
   const column = item.artCell % 4;
   const row = Math.floor(item.artCell / 4);
   return `<span class="shelf-art" aria-hidden="true" style="background-position:${column * 100 / 3}% ${row * 100 / 3}%"></span>`;
