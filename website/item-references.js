@@ -1,5 +1,21 @@
 // Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
 const sources = {
+  linuxArch: ['Linux · CPU architectures', 'https://github.com/torvalds/linux/tree/master/arch'],
+  fuzix: ['FUZIX · Sinclair ZX Spectrum 128K / +2', 'https://github.com/EtchedPixels/FUZIX/blob/master/docs/Platforms.md#sinclair-zx-spectrum-128k--2-with-divide-or-divmmc--zx-uno'],
+  nes86: ['decrazyo · NES86', 'https://github.com/decrazyo/nes86'],
+  elks: ['ELKS · Linux for 8086', 'https://github.com/ghaerr/elks'],
+  linuxMD: ['LinuxMD · Linux for the Sega Mega Drive', 'https://github.com/LinuxMD/linuxmd'],
+  semu: ['Onno Kortmann · semu-c64', 'https://github.com/onnokort/semu-c64'],
+  psLinux: ['Raspberry Pi Official Magazine · PlayStation Classic', 'https://magazine.raspberrypi.com/articles/can-i-hack-a-playstation-classic'],
+  psDebian: ['donluca · PSClassic-Debian', 'https://github.com/donluca/PSClassic-Debian'],
+  dmgLinux: ['SpritesMods · DMGPlus software', 'https://spritesmods.com/?art=dmgplus&page=3'],
+  wiiLinux: ['Wii-Linux', 'https://www.wii-linux.org/'],
+  nes86Video: ['NES86 · ELKS', 'https://www.youtube.com/watch?v=OooHTDMUSGY&t=324s'],
+  genesisLinuxVideo: ['uClinux · BlastEm', 'https://www.youtube.com/watch?v=8QblGtR-vn8'],
+  miniLinuxVideo: ['THEC64 Mini · Linux', 'https://www.youtube.com/watch?v=Umd_0tBAYRc&t=700s'],
+  psLinuxVideo: ['PlayStation Classic · Debian', 'https://www.youtube.com/watch?v=e4UlyjBzpgQ'],
+  dmgPlusOverview: ['DMGPlus · Raspberry Pi', 'https://www.youtube.com/watch?v=EpbRpu-3eZs&t=364s'],
+  wiiLinuxVideo: ['Wii · Linux', 'https://www.youtube.com/watch?v=mrdR43-sqKs&t=375s'],
   zeddyNet: ['Jungsi’s Corner · ZeddyNet', 'https://www.jungsi.de/zeddynet-sinclair-zx81/'],
   zeddyFox: ['sz81 · ZeddyNet / ZeddyFox', 'https://weggetjes.nl/sz81/manual.html'],
   zeddyVideo: ['ZeddyFox', 'https://www.youtube.com/watch?v=Y4PRiQq5VZs&t=240s'],
@@ -534,9 +550,78 @@ const webBySystem = {
   }
 };
 
+const linuxBySystem = {
+  zx81: {
+    text:['No known Linux port runs on the ZX81’s 8-bit Z80. The RAM pack in this collection brings the total to 16 KB, enough for larger BASIC programs.',
+      'Nu se cunoaște nicio versiune de Linux pentru procesorul Z80 pe 8 biți al calculatorului ZX81. Extensia din colecție mărește memoria la 16 KB, suficient pentru programe BASIC mai mari.'],
+    refs:['linuxArch','zx81']
+  },
+  'zx-spectrum': {
+    text:['No. Both the 16 KB and 48 KB models use the same Z80 processor. The Linux kernel has no native support for this chip.',
+      'Nu. Ambele modele, de 16 KB și de 48 KB, folosesc același procesor Z80. Nucleul Linux nu are suport nativ pentru acest cip.'],
+    refs:['linuxArch','spectrum']
+  },
+  'zx-spectrum-plus': {
+    text:['No. The Spectrum+ introduced a new keyboard and a reset button, but kept the 48 KB Spectrum’s Z80 processor. No native Linux port is known for it.',
+      'Nu. Spectrum+ a primit o tastatură nouă și un buton de resetare, dar a păstrat procesorul Z80 al modelului de 48 KB. Nu se cunoaște nicio versiune nativă de Linux pentru el.'],
+    refs:['linuxArch','plusPrice']
+  },
+  'zx-spectrum-plus-2': {
+    text:['No native Linux port is known for the +2. With a DivIDE or DivMMC storage adapter, the grey 128 KB model can run FUZIX, a separate Unix-like operating system.',
+      'Nu se cunoaște nicio versiune nativă de Linux pentru +2. Cu un adaptor de stocare DivIDE sau DivMMC, modelul gri de 128 KB poate rula FUZIX, un sistem de operare distinct, de tip Unix.'],
+    refs:['linuxArch','fuzix']
+  },
+  famicom: {
+    text:['Unconfirmed on this Japanese Famicom. On the related NES, NES86 can run ELKS, an early branch of Linux, by emulating an Intel 8086 PC. The project supports the EverDrive N8 Pro cartridge. The video shows an emulated NES.',
+      'Neconfirmat pe acest Famicom japonez. Pe consola înrudită NES, programul NES86 emulează un PC cu procesor Intel 8086 și poate rula ELKS, o ramură timpurie a sistemului Linux. Proiectul acceptă cartușul EverDrive N8 Pro. Videoclipul prezintă un NES emulat.'],
+    refs:['nes86','elks'], videos:['nes86Video']
+  },
+  'mega-drive-model-1': {
+    text:['Yes, with extra memory. LinuxMD runs on the console’s Motorola 68000 using 4 MB of RAM from a Mega EverDrive Core cartridge. The video shows another port, uClinux, in the BlastEm emulator.',
+      'Da, cu memorie suplimentară. LinuxMD rulează pe procesorul Motorola 68000 al consolei și folosește 4 MB de RAM de pe un cartuș Mega EverDrive Core. Videoclipul prezintă o altă versiune, uClinux, în emulatorul BlastEm.'],
+    refs:['linuxMD'], videos:['genesisLinuxVideo']
+  },
+  c64dtv: {
+    text:['No known version runs on the unmodified joystick. The semu-c64 experiment boots Linux on a Commodore 64 by emulating a RISC-V processor. It needs a memory expansion that the C64DTV lacks.',
+      'Nu se cunoaște nicio versiune care să ruleze pe joystickul nemodificat. Proiectul semu-c64 pornește Linux pe un Commodore 64 prin emularea unui procesor RISC-V. Are nevoie de o extensie de memorie pe care C64DTV nu o are.'],
+    refs:['semu','dtvGames']
+  },
+  'thec64-mini': {
+    text:['Yes, every time you switch it on. Linux runs on the Mini’s ARM processor and hosts VICE, the software that emulates a Commodore 64. The video shows the Linux boot messages over a serial connection.',
+      'Da, la fiecare pornire. Linux rulează pe procesorul ARM al consolei și găzduiește VICE, programul care emulează un Commodore 64. În videoclip se văd mesajele de pornire ale Linuxului printr-o conexiune serială.'],
+    refs:['miniBoard'], videos:['miniLinuxVideo']
+  },
+  'playstation-classic': {
+    text:['Yes. Linux already runs behind the game menu. The unofficial PSClassic-Debian project goes further and puts a Debian desktop on the TV.',
+      'Da. Linux rulează deja în spatele meniului de jocuri. Proiectul neoficial PSClassic-Debian permite chiar afișarea unui mediu grafic Debian pe televizor.'],
+    refs:['psLinux','psDebian'], videos:['psLinuxVideo']
+  },
+  'game-and-watch': {
+    text:['Unconfirmed. The packaging identifies this Ball reissue only as “Colour Screen”. Its processor and memory are still unknown, so there is no verified Linux port for this edition.',
+      'Neconfirmat. Pe ambalajul acestei reeditări Ball apare doar mențiunea „Colour Screen”. Procesorul și memoria rămân necunoscute, iar compatibilitatea cu Linux nu a fost verificată pentru această ediție.'],
+    refs:['ballBook']
+  },
+  'game-boy': {
+    text:['No native Linux port is known for the original DMG-01. The video shows the DMGPlus conversion. A Raspberry Pi inside the case runs Raspbian Linux while the Nintendo logo scrolls down the Game Boy screen.',
+      'Nu se cunoaște nicio versiune nativă de Linux pentru modelul original DMG-01. Videoclipul prezintă modificarea DMGPlus. Un Raspberry Pi montat în carcasă pornește distribuția Linux Raspbian în timp ce sigla Nintendo coboară pe ecran.'],
+    refs:['dmgLinux','gameBoyHardware'], videos:['dmgPlusOverview']
+  },
+  'donkey-kong': {
+    text:['No. Nintendo built the DK-52 to run Donkey Kong and keep time. The handheld has no way to load another operating system.',
+      'Nu. Nintendo a proiectat modelul DK-52 pentru jocul Donkey Kong și funcțiile de ceas. Aparatul nu permite încărcarea unui alt sistem de operare.'],
+    refs:['dk52','dk52Book']
+  },
+  wii: {
+    text:['Yes, with homebrew software. Wii-Linux boots on the Wii’s own PowerPC processor. With a USB keyboard you can use a command line or a graphical desktop on the TV.',
+      'Da, cu software creat de comunitate. Wii-Linux pornește pe procesorul PowerPC al consolei. Cu o tastatură USB poți folosi pe televizor o linie de comandă sau un mediu grafic.'],
+    refs:['wiiLinux'], videos:['wiiLinuxVideo']
+  }
+};
+
 for (const [id, entry] of Object.entries(itemReferences)) {
   if (doomBySystem[id]) entry.doom = doomBySystem[id];
   if (webBySystem[id]) entry.web = webBySystem[id];
+  if (linuxBySystem[id]) entry.linux = linuxBySystem[id];
 }
 
 function renderReferences(entry, specsOpen) {
@@ -566,6 +651,7 @@ function renderReferences(entry, specsOpen) {
   </details>
   ${question('doom', ['Can it play Doom?','Poate rula Doom?'])}
   ${question('web', ['Can you browse the web?','Poți naviga pe web?'])}
+  ${question('linux', ['Can it run Linux?','Poate rula Linux?'])}
   <section class="record-note item-price"><h2>${local(['Original retail price','Preț de vânzare la lansare'])}</h2>
     <p>${local(entry.price.text)}</p>
     ${entry.price.refs ? sourceList(entry.price.refs) : ''}

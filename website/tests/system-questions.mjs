@@ -31,6 +31,17 @@ const questions = {
   web: {
     headings: ['Can you browse the web?', 'Poți naviga pe web?'],
     videos: { zx81: ['zeddyVideo'], 'game-boy': ['gbWifiVideo'], wii: ['wiiBrowserVideo'] }
+  },
+  linux: {
+    headings: ['Can it run Linux?', 'Poate rula Linux?'],
+    videos: {
+      famicom: ['nes86Video'],
+      'mega-drive-model-1': ['genesisLinuxVideo'],
+      'thec64-mini': ['miniLinuxVideo'],
+      'playstation-classic': ['psLinuxVideo'],
+      'game-boy': ['dmgPlusOverview'],
+      wii: ['wiiLinuxVideo']
+    }
   }
 };
 
