@@ -35,3 +35,28 @@ test('only systems show a sourced Doom answer in each language', () => {
     }
   }
 });
+
+test('Doom gameplay links match the documented versions in both languages', () => {
+  const demos = {
+    'zx-spectrum': ['spectrumVideo48'],
+    'zx-spectrum-plus': ['spectrumVideo48'],
+    'zx-spectrum-plus-2': ['spectrumVideo128'],
+    famicom: ['fcDoomVideo'],
+    'mega-drive-model-1': ['megaDoomVideo', 'doom32xVideo'],
+    'playstation-classic': ['psDoomVideo'],
+    'game-boy': ['dmgPlusVideo'],
+    wii: ['wiiDoomVideo']
+  };
+  for (const { id } of exhibits) {
+    for (const [lang, label] of [['en', 'Watch on YouTube'], ['ro', 'Vezi pe YouTube']]) {
+      const html = render(itemReferences[id], lang);
+      const videos = demos[id] ?? [];
+      assert.equal(html.split(label).length - 1, videos.length, id);
+      for (const ref of videos) {
+        const [title, href] = sources[ref];
+        assert.match(href, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(&t=\d+s)?$/);
+        assert.ok(html.includes(`href="${href}" target="_blank" rel="noopener noreferrer">${label} · ${title}`), id);
+      }
+    }
+  }
+});

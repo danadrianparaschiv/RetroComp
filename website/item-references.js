@@ -1,7 +1,7 @@
 // Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
 const sources = {
   zombot: ['Smarteee · ZX81 Zombot', 'https://smarteee.itch.io/zx81-zombot'],
-  spectrumDoom: ['AlColella · Doom – ZX Spectrum', 'https://alcolella.itch.io/'],
+  spectrumDoom: ['AlColella · Doom – ZX Spectrum', 'https://alcolella.itch.io/doom-zx-spectrum'],
   spectrumDoom128: ['CordySmith · Doom Spectrum 128', 'https://cordysmith.itch.io/doomspectrum128'],
   fcDoom: ['BAKUTENDO · FC DOOM', 'https://bakutendo.net/blog-entry-457.html'],
   piPu: ['rasteri · PiPU', 'https://github.com/rasteri/PiPU'],
@@ -13,6 +13,14 @@ const sources = {
   gnwDoom: ['slash-proc · gnw-doom', 'https://github.com/slash-proc/gnw-doom'],
   dmgPlus: ['Tom’s Hardware · DMGPlus', 'https://www.tomshardware.com/news/raspberry-pi-game-boy-plays-doom'],
   wiiDoom: ['WiiBrew · WiiDoom', 'https://www.wiibrew.org/wiki/WiiDoom'],
+  spectrumVideo48: ['Doom – ZX Spectrum 48K/128K', 'https://www.youtube.com/watch?v=WMliVtZFKQc'],
+  spectrumVideo128: ['Doom Spectrum 128', 'https://www.youtube.com/watch?v=DmMVsYf8KuI&t=123s'],
+  fcDoomVideo: ['FC DOOM (Raspberry Pi)', 'https://www.youtube.com/watch?v=p0WztE8INM8'],
+  megaDoomVideo: ['Doom64KB – Mega Drive', 'https://www.youtube.com/watch?v=op3LCBNLuqo'],
+  doom32xVideo: ['Doom – Sega 32X', 'https://www.youtube.com/watch?v=Bl-0zsM_za4'],
+  psDoomVideo: ['LZDoom – Project Eris', 'https://www.youtube.com/watch?v=sljIUFch20s&t=282s'],
+  dmgPlusVideo: ['DMGPlus (Raspberry Pi)', 'https://www.youtube.com/watch?v=EpbRpu-3eZs&t=280s'],
+  wiiDoomVideo: ['WiiDoom', 'https://www.youtube.com/watch?v=0dqAeJpKMjg'],
   sinclairPress: ['Sinclair Research · The Sinclair Press Releases', 'https://www.sinclairql.net/downloads/Bills_Papers_The_Sinclair_Press_Releases-SCN07-0793-0300dpi-col-SSLk-ReadIRIS-SQPP.pdf'],
   plusPrice: ['Centre for Computing History · Sinclair ZX Spectrum+', 'https://www.computinghistory.org.uk/det/510/Sinclair-ZX-Spectrum/'],
   plus2Price: ['Sinclair User · Spectrum +2 (October 1986)', 'https://retroisle.com/sinclair/zxspectrum/Articles/sinclairuser_oct86.php'],
@@ -388,27 +396,27 @@ const doomBySystem = {
   'zx-spectrum': {
     text:['Yes, if this is the 48 KB model. AlColella’s fan remake needs at least 48 KB, and this Spectrum’s memory size is still unconfirmed.',
       'Da, dacă este modelul de 48 KB. Versiunea refăcută de AlColella cere cel puțin 48 KB, iar memoria acestui exemplar rămâne de verificat.'],
-    refs:['spectrumDoom']
+    refs:['spectrumDoom'], videos:['spectrumVideo48']
   },
   'zx-spectrum-plus': {
     text:['Yes, as a fan remake. The Spectrum+ has the 48 KB needed for AlColella’s simplified version of Doom.',
       'Da, într-o versiune refăcută de fani. Cei 48 KB ai modelului Spectrum+ sunt suficienți pentru versiunea simplificată a jocului Doom creată de AlColella.'],
-    refs:['spectrumDoom']
+    refs:['spectrumDoom'], videos:['spectrumVideo48']
   },
   'zx-spectrum-plus-2': {
     text:['Yes, as a fan remake. With 128 KB, the +2 can play Doom Spectrum 128, which recreates eight levels from the shareware episode.',
       'Da, într-o versiune refăcută de fani. Cu 128 KB de memorie, modelul +2 poate rula Doom Spectrum 128, care recreează opt niveluri din episodul shareware.'],
-    refs:['spectrumDoom128']
+    refs:['spectrumDoom128'], videos:['spectrumVideo128']
   },
   famicom: {
     text:['Yes, with a special cartridge. A Raspberry Pi inside the FC DOOM cartridge runs the game. The Famicom handles the controls and TV output.',
       'Da, cu un cartuș special. Un Raspberry Pi din cartușul FC DOOM rulează jocul. Consola Famicom preia comenzile și trimite imaginea la televizor.'],
-    refs:['fcDoom','piPu']
+    refs:['fcDoom','piPu'], videos:['fcDoomVideo']
   },
   'mega-drive-model-1': {
     text:['Yes. The unofficial Doom64KB port runs two maps on the Mega Drive alone. Sega’s 1994 release has 17 maps and requires the 32X add-on.',
       'Da. Versiunea neoficială Doom64KB oferă două hărți pe Mega Drive fără extensii. Ediția lansată de Sega în 1994 are 17 hărți și necesită extensia 32X.'],
-    refs:['megaDoom','doom32x']
+    refs:['megaDoom','doom32x'], videos:['megaDoomVideo','doom32xVideo']
   },
   c64dtv: {
     text:['No. The unmodified joystick has 30 built-in games. Doom is missing from the list, and there’s no disk drive socket to load the C64 fan remake.',
@@ -423,7 +431,7 @@ const doomBySystem = {
   'playstation-classic': {
     text:['Yes, with extra software. Project Eris lets the PlayStation Classic run LZDoom with Doom game data. Doom is absent from the 20 built-in games.',
       'Da, cu software suplimentar. Prin Project Eris, consola poate rula LZDoom cu fișierele jocului Doom. Doom lipsește dintre cele 20 de jocuri preinstalate.'],
-    refs:['psDoom','psFaq']
+    refs:['psDoom','psFaq'], videos:['psDoomVideo']
   },
   'game-and-watch': {
     text:['Unconfirmed. The gnw-doom port needs a specific STM32H7B0 chip. The “Colour Screen” label on this Ball box tells us too little to identify the chip inside.',
@@ -433,7 +441,7 @@ const doomBySystem = {
   'game-boy': {
     text:['No known port runs on a stock DMG-01. The DMGPlus project runs Doom on a Raspberry Pi Zero W fitted inside a Game Boy case.',
       'Nu se cunoaște nicio versiune pentru un DMG-01 nemodificat. În proiectul DMGPlus, Doom rulează pe un Raspberry Pi Zero W montat în carcasa unui Game Boy.'],
-    refs:['dmgPlus']
+    refs:['dmgPlus'], videos:['dmgPlusVideo']
   },
   'donkey-kong': {
     text:['No. Both DK-52 screens have fixed graphics for Donkey Kong. They can show ladders and barrels, but they cannot draw a Doom level.',
@@ -443,7 +451,7 @@ const doomBySystem = {
   wii: {
     text:['Yes, with homebrew software. WiiDoom uses the PrBoom engine to play Doom on a Wii with the game’s WAD data file.',
       'Da, cu software creat de comunitate. WiiDoom folosește motorul PrBoom și fișierul de date WAD al jocului pentru a rula Doom pe Wii.'],
-    refs:['wiiDoom']
+    refs:['wiiDoom'], videos:['wiiDoomVideo']
   }
 };
 
@@ -453,11 +461,11 @@ for (const [id, doom] of Object.entries(doomBySystem)) {
 
 function renderReferences(entry, specsOpen) {
   if (!entry) return '';
-  const sourceLink = (id, languageCode = '') => {
+  const sourceLink = (id, languageCode = '', prefix = '') => {
     const [title, href] = sources[id];
-    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${title}${languageCode ? ` <span class="doc-lang">(${languageCode})</span>` : ''} ${icon('external')}</a>`;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${prefix}${title}${languageCode ? ` <span class="doc-lang">(${languageCode})</span>` : ''} ${icon('external')}</a>`;
   };
-  const sourceList = ids => `<ul class="document-links">${ids.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>`;
+  const sourceList = (ids, prefix = '') => `<ul class="document-links">${ids.map(id => `<li>${sourceLink(id, '', prefix)}</li>`).join('')}</ul>`;
   const rows = Object.entries(entry.specs).map(([field, value]) =>
     `<div><dt>${local(specLabels[field])}</dt><dd>${local(value)}</dd></div>`
   ).join('');
@@ -469,6 +477,7 @@ function renderReferences(entry, specsOpen) {
   </details>
   ${entry.doom ? `<section class="record-note item-doom"><h2>${local(['Can it play Doom?','Poate rula Doom?'])}</h2>
     <p>${local(entry.doom.text)}</p>
+    ${entry.doom.videos ? sourceList(entry.doom.videos, local(['Watch on YouTube · ','Vezi pe YouTube · '])) : ''}
     ${sourceList(entry.doom.refs)}
   </section>` : ''}
   <section class="record-note item-price"><h2>${local(['Original retail price','Preț de vânzare la lansare'])}</h2>
