@@ -1,5 +1,18 @@
 // Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
 const sources = {
+  zombot: ['Smarteee · ZX81 Zombot', 'https://smarteee.itch.io/zx81-zombot'],
+  spectrumDoom: ['AlColella · Doom – ZX Spectrum', 'https://alcolella.itch.io/'],
+  spectrumDoom128: ['CordySmith · Doom Spectrum 128', 'https://cordysmith.itch.io/doomspectrum128'],
+  fcDoom: ['BAKUTENDO · FC DOOM', 'https://bakutendo.net/blog-entry-457.html'],
+  piPu: ['rasteri · PiPU', 'https://github.com/rasteri/PiPU'],
+  megaDoom: ['akiyan · Genesis Doom64KB', 'https://github.com/akiyan/genesis-DOOM64KB'],
+  doom32x: ['Centre for Computing History · Doom (32X)', 'https://www.computinghistory.org.uk/det/34970/Doom/'],
+  dtvGames: ['C64-Wiki · C64DTV', 'https://www.c64-wiki.com/wiki/C64DTV'],
+  c64Doom: ['Kweepa · Doom64', 'https://kweepa.itch.io/doom64'],
+  psDoom: ['PlayStation Classic Wiki · Project Eris', 'https://github.com/Jetup13/PlayStation-Classic-Wiki/releases'],
+  gnwDoom: ['slash-proc · gnw-doom', 'https://github.com/slash-proc/gnw-doom'],
+  dmgPlus: ['Tom’s Hardware · DMGPlus', 'https://www.tomshardware.com/news/raspberry-pi-game-boy-plays-doom'],
+  wiiDoom: ['WiiBrew · WiiDoom', 'https://www.wiibrew.org/wiki/WiiDoom'],
   sinclairPress: ['Sinclair Research · The Sinclair Press Releases', 'https://www.sinclairql.net/downloads/Bills_Papers_The_Sinclair_Press_Releases-SCN07-0793-0300dpi-col-SSLk-ReadIRIS-SQPP.pdf'],
   plusPrice: ['Centre for Computing History · Sinclair ZX Spectrum+', 'https://www.computinghistory.org.uk/det/510/Sinclair-ZX-Spectrum/'],
   plus2Price: ['Sinclair User · Spectrum +2 (October 1986)', 'https://retroisle.com/sinclair/zxspectrum/Articles/sinclairuser_oct86.php'],
@@ -366,12 +379,85 @@ const itemReferences = {
   'famicom-cartridge-3':famicomCart
 };
 
+const doomBySystem = {
+  zx81: {
+    text:['No known version runs on a ZX81, even with the 16 KB RAM pack. Doom did inspire Zombot, a separate ZX81 game that requires the ZXpand+ expansion.',
+      'Nu se cunoaște nicio versiune de Doom care să ruleze pe ZX81, nici cu extensia de 16 KB. Doom a inspirat însă Zombot, un alt joc pentru ZX81 care necesită extensia ZXpand+.'],
+    refs:['zombot']
+  },
+  'zx-spectrum': {
+    text:['Yes, if this is the 48 KB model. AlColella’s fan remake needs at least 48 KB, and this Spectrum’s memory size is still unconfirmed.',
+      'Da, dacă este modelul de 48 KB. Versiunea refăcută de AlColella cere cel puțin 48 KB, iar memoria acestui exemplar rămâne de verificat.'],
+    refs:['spectrumDoom']
+  },
+  'zx-spectrum-plus': {
+    text:['Yes, as a fan remake. The Spectrum+ has the 48 KB needed for AlColella’s simplified version of Doom.',
+      'Da, într-o versiune refăcută de fani. Cei 48 KB ai modelului Spectrum+ sunt suficienți pentru versiunea simplificată a jocului Doom creată de AlColella.'],
+    refs:['spectrumDoom']
+  },
+  'zx-spectrum-plus-2': {
+    text:['Yes, as a fan remake. With 128 KB, the +2 can play Doom Spectrum 128, which recreates eight levels from the shareware episode.',
+      'Da, într-o versiune refăcută de fani. Cu 128 KB de memorie, modelul +2 poate rula Doom Spectrum 128, care recreează opt niveluri din episodul shareware.'],
+    refs:['spectrumDoom128']
+  },
+  famicom: {
+    text:['Yes, with a special cartridge. A Raspberry Pi inside the FC DOOM cartridge runs the game. The Famicom handles the controls and TV output.',
+      'Da, cu un cartuș special. Un Raspberry Pi din cartușul FC DOOM rulează jocul. Consola Famicom preia comenzile și trimite imaginea la televizor.'],
+    refs:['fcDoom','piPu']
+  },
+  'mega-drive-model-1': {
+    text:['Yes. The unofficial Doom64KB port runs two maps on the Mega Drive alone. Sega’s 1994 release has 17 maps and requires the 32X add-on.',
+      'Da. Versiunea neoficială Doom64KB oferă două hărți pe Mega Drive fără extensii. Ediția lansată de Sega în 1994 are 17 hărți și necesită extensia 32X.'],
+    refs:['megaDoom','doom32x']
+  },
+  c64dtv: {
+    text:['No. The unmodified joystick has 30 built-in games. Doom is missing from the list, and there’s no disk drive socket to load the C64 fan remake.',
+      'Nu. Doom lipsește dintre cele 30 de jocuri incluse. Pentru a încărca versiunea de C64 de pe dischetă, ar trebui modificat joystickul.'],
+    refs:['dtvGames','c64Doom']
+  },
+  'thec64-mini': {
+    text:['Probably. Kweepa’s Doom64 remake comes as a D64 disk image, a format the Mini can load from USB. This particular game remains unverified on the Mini.',
+      'Probabil. Doom64, versiunea refăcută de Kweepa, vine ca imagine de dischetă D64. Mini poate încărca acest format de pe un stick USB, dar compatibilitatea cu jocul rămâne neconfirmată.'],
+    refs:['c64Doom','miniBoard']
+  },
+  'playstation-classic': {
+    text:['Yes, with extra software. Project Eris lets the PlayStation Classic run LZDoom with Doom game data. Doom is absent from the 20 built-in games.',
+      'Da, cu software suplimentar. Prin Project Eris, consola poate rula LZDoom cu fișierele jocului Doom. Doom lipsește dintre cele 20 de jocuri preinstalate.'],
+    refs:['psDoom','psFaq']
+  },
+  'game-and-watch': {
+    text:['Unconfirmed. The gnw-doom port needs a specific STM32H7B0 chip. The “Colour Screen” label on this Ball box tells us too little to identify the chip inside.',
+      'Neconfirmat. Versiunea gnw-doom necesită un cip STM32H7B0. Inscripția „Colour Screen” de pe cutia jocului Ball nu ne spune ce cip se află în aparat.'],
+    refs:['gnwDoom']
+  },
+  'game-boy': {
+    text:['No known port runs on a stock DMG-01. The DMGPlus project runs Doom on a Raspberry Pi Zero W fitted inside a Game Boy case.',
+      'Nu se cunoaște nicio versiune pentru un DMG-01 nemodificat. În proiectul DMGPlus, Doom rulează pe un Raspberry Pi Zero W montat în carcasa unui Game Boy.'],
+    refs:['dmgPlus']
+  },
+  'donkey-kong': {
+    text:['No. Both DK-52 screens have fixed graphics for Donkey Kong. They can show ladders and barrels, but they cannot draw a Doom level.',
+      'Nu. Ambele ecrane ale modelului DK-52 au elemente grafice fixe pentru Donkey Kong. Pot afișa scări și butoaie, dar nu pot desena un nivel din Doom.'],
+    refs:['dk52']
+  },
+  wii: {
+    text:['Yes, with homebrew software. WiiDoom uses the PrBoom engine to play Doom on a Wii with the game’s WAD data file.',
+      'Da, cu software creat de comunitate. WiiDoom folosește motorul PrBoom și fișierul de date WAD al jocului pentru a rula Doom pe Wii.'],
+    refs:['wiiDoom']
+  }
+};
+
+for (const [id, doom] of Object.entries(doomBySystem)) {
+  if (itemReferences[id]) itemReferences[id].doom = doom;
+}
+
 function renderReferences(entry, specsOpen) {
   if (!entry) return '';
   const sourceLink = (id, languageCode = '') => {
     const [title, href] = sources[id];
     return `<a href="${href}" target="_blank" rel="noopener noreferrer">${title}${languageCode ? ` <span class="doc-lang">(${languageCode})</span>` : ''} ${icon('external')}</a>`;
   };
+  const sourceList = ids => `<ul class="document-links">${ids.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>`;
   const rows = Object.entries(entry.specs).map(([field, value]) =>
     `<div><dt>${local(specLabels[field])}</dt><dd>${local(value)}</dd></div>`
   ).join('');
@@ -379,11 +465,15 @@ function renderReferences(entry, specsOpen) {
     <summary>${local(['Full specifications','Specificații complete'])}</summary>
     <dl>${rows}</dl>
     <p class="reference-label">${local(['Specification sources','Sursele specificațiilor'])}</p>
-    <ul class="document-links">${entry.refs.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>
+    ${sourceList(entry.refs)}
   </details>
+  ${entry.doom ? `<section class="record-note item-doom"><h2>${local(['Can it play Doom?','Poate rula Doom?'])}</h2>
+    <p>${local(entry.doom.text)}</p>
+    ${sourceList(entry.doom.refs)}
+  </section>` : ''}
   <section class="record-note item-price"><h2>${local(['Original retail price','Preț de vânzare la lansare'])}</h2>
     <p>${local(entry.price.text)}</p>
-    ${entry.price.refs ? `<ul class="document-links">${entry.price.refs.map(id => `<li>${sourceLink(id)}</li>`).join('')}</ul>` : ''}
+    ${entry.price.refs ? sourceList(entry.price.refs) : ''}
   </section>
   <section class="record-note item-manual"><h2>${local(['Manual','Manual'])}</h2>
     ${entry.note ? `<p>${local(entry.note)}</p>` : ''}
