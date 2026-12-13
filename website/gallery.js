@@ -54,8 +54,79 @@ const commercials = {
   }
 };
 
+// Each scan and thumbnail uses the system ID as its filename.
+const printAds = {
+  zx81: {
+    caption: ['ZX81 and 16 KB RAM pack · Personal Computer World, July 1982',
+      'ZX81 și extensia RAM de 16 KB · Personal Computer World, iulie 1982'],
+    source: ['Nosher', 'https://nosher.net/archives/computers/adve_048']
+  },
+  'zx-spectrum': {
+    caption: ['ZX Spectrum · Practical Computing, November 1982',
+      'ZX Spectrum · Practical Computing, noiembrie 1982'],
+    source: ['Nosher', 'https://nosher.net/archives/computers/sinclair_spec_praccomp_nov82']
+  },
+  'zx-spectrum-plus': {
+    caption: ['Official Spectrum+ upgrade kit · Your Computer, March 1985',
+      'Kitul oficial de modernizare pentru Spectrum+ · Your Computer, martie 1985'],
+    source: ['Nosher', 'https://nosher.net/archives/computers/your_computer_1985-03_001']
+  },
+  'zx-spectrum-plus-2': {
+    caption: ['ZX Spectrum +2 · Your Computer, June 1987',
+      'ZX Spectrum +2 · Your Computer, iunie 1987'],
+    source: ['Nosher', 'https://nosher.net/archives/computers/your_computer_1987-06-00_022_sinclar%2B2']
+  },
+  famicom: {
+    caption: ['Nintendo Family Computer · Japanese launch flyer',
+      'Nintendo Family Computer · Pliant de lansare din Japonia'],
+    source: ['FamicomRoom', 'https://fc1983.com/tirashi.html']
+  },
+  'mega-drive-model-1': {
+    caption: ['Mega Drive bundles · Hobby Consolas, Spain, issue 14',
+      'Pachete Mega Drive · Hobby Consolas, Spania, nr. 14'],
+    source: ['Modo Portátil', 'https://modoportatil.com/historia-mega-drive/']
+  },
+  c64dtv: {
+    caption: ['C64DTV · Tulip promotion reprinted in TPUG Newsletter, Fall–Winter 2004, p. 3',
+      'C64DTV · Prezentare promoțională Tulip republicată în TPUG Newsletter, toamnă–iarnă 2004, p. 3'],
+    source: ['TPUG (PDF)', 'https://www.tpug.ca/tpug-media/nl/FallWinter2004.pdf#page=3']
+  },
+  'thec64-mini': {
+    caption: ['THEC64 Mini and joystick · Retro Games sales sheet, 2017',
+      'THEC64 Mini și joystickul inclus · Pliant comercial Retro Games, 2017'],
+    source: ['Kjell & Company (PDF)', 'https://www.kjell.com/globalassets/mediaassets/710325_97800_datasheet_en.pdf#page=1']
+  },
+  'playstation-classic': {
+    caption: ['PlayStation Classic with two controllers · Falabella Black Friday catalogue, 2019, p. 12',
+      'PlayStation Classic cu două controlere · Catalogul Falabella de Black Friday, 2019, p. 12'],
+    source: ['Falabella (PDF)', 'https://www.falabella.com/static/RDF/site/content/infoComplementaria/electro/pdf/catalogoElectroBlackFriday2019.pdf#page=12']
+  },
+  'game-and-watch': {
+    caption: ['Original Game & Watch Ball (AC-01) · Japanese flyer, scan by Nelson and Kestrel Lee',
+      'Modelul original Game & Watch Ball (AC-01) · Pliant japonez scanat de Nelson și Kestrel Lee'],
+    source: ['QJ’s Game & Watch', 'https://www.oocities.org/qj_gw/flyers.html']
+  },
+  'game-boy': {
+    caption: ['Game Boy and accessories · Hobby Consolas, Spain, issue 5',
+      'Game Boy și accesorii · Hobby Consolas, Spania, nr. 5'],
+    source: ['Modo Portátil', 'https://modoportatil.com/historia-game-boy/']
+  },
+  'donkey-kong': {
+    caption: ['Game & Watch Donkey Kong · Two-screen handheld',
+      'Game & Watch Donkey Kong · Consola portabilă cu două ecrane'],
+    source: ['Retro Replay', 'https://retro-replay.com/magazine-ad-scans/misc-systems/handheld-electronic-games/donkey-kong-game-watch/']
+  },
+  wii: {
+    caption: ['Wii · UK magazine ad, January 2007',
+      'Wii · Reclamă din presa britanică, ianuarie 2007'],
+    source: ['Retro Replay', 'https://retro-replay.com/magazine-ad-scans/nintendo/wii/hardware-peripherals/nintendo-wii-january-2007-uk/']
+  }
+};
+
 function galleryMedia(item) {
   const ad = commercials[item.id] || commercials[item.system];
+  const printId = printAds[item.id] ? item.id : item.system;
+  const print = printAds[printId];
   const base = './assets/photos/' + item.id + '/';
   const media = item.photos?.length
     ? item.photos.map(([file, en, ro]) => ({
@@ -64,6 +135,15 @@ function galleryMedia(item) {
       }))
     : [{kind: 'art', caption: ui[language].object + ' ' + number(exhibits.indexOf(item)) + ' · ' + ui[language].detail}];
 
+  if (print) {
+    const prefix = printId === item.id ? local(['Print ad', 'Reclamă tipărită'])
+      : local(['System print ad', 'Reclamă tipărită pentru sistem']);
+    media.unshift({
+      kind: 'print', caption: prefix + ' · ' + local(print.caption), source: print.source,
+      src: './assets/print-ads/' + printId + '.webp',
+      thumb: './assets/print-ads/thumbs/' + printId + '.webp'
+    });
+  }
   if (ad) {
     const prefix = item.system && !commercials[item.id] ? local(['System video · ', 'Video despre sistem · ']) : '';
     media.unshift({
@@ -91,12 +171,11 @@ function showMediaGallery(gallery, item, initialIndex) {
   const stage = gallery.querySelector('.media-stage');
   const caption = gallery.querySelector('figcaption');
   const thumbs = Array.from(gallery.querySelectorAll('.photo-thumbs button'));
-  const firstPhoto = media.findIndex(entry => entry.kind === 'photo');
+  const images = media.filter(entry => entry.kind === 'print' || entry.kind === 'photo');
   let current;
-  // The enlarged viewer cycles only through the photographs after the video.
-  const dialog = firstPhoto < 0 ? null : photoViewer(gallery, item, delta => {
-    const count = media.length - firstPhoto;
-    select(firstPhoto + (current - firstPhoto + delta + count) % count);
+  const dialog = imageViewer(gallery, item, images.length, delta => {
+    const next = (images.indexOf(media[current]) + delta + images.length) % images.length;
+    select(media.indexOf(images[next]));
   });
 
   function select(index) {
@@ -118,10 +197,19 @@ function showMediaGallery(gallery, item, initialIndex) {
     } else if (entry.kind === 'art') {
       stage.innerHTML = illustration(item);
     } else {
+      const isPrint = entry.kind === 'print';
+      if (isPrint) {
+        const [archive, url] = entry.source;
+        caption.insertAdjacentHTML('beforeend', `<a class="source" href="${url}" target="_blank" rel="noopener noreferrer">${local(['Source', 'Sursă'])} · ${archive} ${icon('external')}</a>`);
+      }
       if (!stage.querySelector('.photo-cover')) {
-        stage.innerHTML = `<button type="button" class="photo-cover" aria-haspopup="dialog"><img alt=""><span>${local(['Enlarge photo', 'Mărește fotografia'])}</span></button>`;
+        stage.innerHTML = '<button type="button" class="photo-cover" aria-haspopup="dialog"><img alt=""><span></span></button>';
         stage.querySelector('button').addEventListener('click', () => dialog.showModal());
       }
+      stage.querySelector('span').textContent = isPrint ? local(['Enlarge ad', 'Mărește reclama']) : local(['Enlarge photo', 'Mărește fotografia']);
+      const scan = dialog.querySelector('.full-scan');
+      scan.hidden = !isPrint;
+      if (isPrint) scan.href = entry.src;
       for (const img of [stage.querySelector('img'), dialog.querySelector('.photo-large')]) {
         img.src = entry.src;
         img.alt = entry.caption;
@@ -134,20 +222,27 @@ function showMediaGallery(gallery, item, initialIndex) {
   select(initialIndex);
 }
 
-function photoViewer(gallery, item, move) {
+function imageViewer(gallery, item, count, move) {
   gallery.insertAdjacentHTML('beforeend', `
     <dialog class="photo-viewer" aria-label="${local(item.name)}">
-      <button type="button" class="photo-close" autofocus>${local(['Close', 'Închide'])} ×</button>
+      <div class="viewer-toolbar">
+        <a class="full-scan source" hidden target="_blank" rel="noopener noreferrer">${local(['Open full-size ad', 'Deschide reclama la dimensiune originală'])} ${icon('external')}</a>
+        <button type="button" class="photo-close" autofocus>${local(['Close', 'Închide'])} ×</button>
+      </div>
       <img class="photo-large" alt="">
       <div class="photo-controls">
-        <button type="button" class="photo-prev" aria-label="${local(['Previous photo', 'Fotografia precedentă'])}">←</button>
+        <button type="button" class="photo-prev" aria-label="${local(['Previous image', 'Imaginea precedentă'])}">←</button>
         <p aria-live="polite"></p>
-        <button type="button" class="photo-next" aria-label="${local(['Next photo', 'Fotografia următoare'])}">→</button>
+        <button type="button" class="photo-next" aria-label="${local(['Next image', 'Imaginea următoare'])}">→</button>
       </div>
     </dialog>`);
   const dialog = gallery.querySelector('dialog');
   const large = dialog.querySelector('.photo-large');
   dialog.querySelector('.photo-close').addEventListener('click', () => dialog.close());
+  if (count < 2) {
+    dialog.querySelectorAll('.photo-controls button').forEach(button => button.hidden = true);
+    return dialog;
+  }
   dialog.querySelector('.photo-prev').addEventListener('click', () => move(-1));
   dialog.querySelector('.photo-next').addEventListener('click', () => move(1));
   dialog.addEventListener('keydown', event => {

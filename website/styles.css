@@ -220,10 +220,15 @@ dialog::backdrop {background:rgba(11,11,9,.76);backdrop-filter:blur(5px)}
 .photo-thumbs button {padding:2px;border:2px solid transparent;border-radius:3px}
 .photo-thumbs button[aria-pressed=true] {border-color:var(--amber)}
 .photo-thumbs img:not(.shelf-art) {display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-thumbs .print-thumb img {object-fit:contain;background:#100f0d}
 .photo-thumbs .shelf-art {border:0}
 .photo-credit {font-size:12px;color:var(--muted)}
 .photo-viewer {width:min(94vw,1200px);max-height:96svh;margin:auto;padding:8px;background:var(--paper)}
-.photo-close {display:block;margin-left:auto;min-height:40px}
+.viewer-toolbar {display:flex;align-items:center;gap:12px}
+.viewer-toolbar .full-scan {margin:0}
+.full-scan[hidden] {display:none}
+.photo-close {display:block;margin-left:auto;min-height:40px;white-space:nowrap}
+.photo-controls p {margin:auto}
 .photo-large {display:block;width:100%;height:64svh;object-fit:contain;touch-action:pan-y pinch-zoom}
 .photo-controls {display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;text-align:center;font-size:14px}
 .photo-controls button {min-width:44px;min-height:44px;color:var(--amber);font-size:22px}
