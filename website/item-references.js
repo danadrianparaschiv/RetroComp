@@ -1,5 +1,18 @@
 // Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
 const sources = {
+  zeddyNet: ['Jungsi’s Corner · ZeddyNet', 'https://www.jungsi.de/zeddynet-sinclair-zx81/'],
+  zeddyFox: ['sz81 · ZeddyNet / ZeddyFox', 'https://weggetjes.nl/sz81/manual.html'],
+  zeddyVideo: ['ZeddyFox', 'https://www.youtube.com/watch?v=Y4PRiQq5VZs&t=240s'],
+  channels: ['Channels · ZX Spectrum', 'https://github.com/the-channels/channels#readme'],
+  channelsDemo: ['Mark Round · DevOps for the Sinclair Spectrum', 'https://www.markround.com/blog/2022/02/09/devops-for-the-sinclair-spectrum-part-4/'],
+  fcNetwork: ['HCI Museum · Famicom Network System', 'https://interfacemuseum.com/exhibits/famicom-network-system/'],
+  smdt: ['SweMonkey · SMDT', 'https://github.com/SweMonkey/smdt'],
+  pcuae: ['PCUAE · Internet access', 'https://projectcarouselusb.eu/about-internet-on-pcuae-supported-devices/'],
+  gbWifi: ['Sebastian Staacks · WiFi Game Boy Cartridge', 'https://there.oughta.be/a/wifi-game-boy-cartridge'],
+  gbWifiVideo: ['Game Boy · Wikipedia', 'https://www.youtube.com/watch?v=QS4fzElm8zk&t=706s'],
+  wiiBrowser: ['Nintendo · Internet Channel Overview', 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/2644'],
+  wiiSites: ['Nintendo · Wii Internet Browser', 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/3228/p/172/c/120'],
+  wiiBrowserVideo: ['Wii · Opera', 'https://www.youtube.com/watch?v=vJsS5CTsMDE&t=470s'],
   zombot: ['Smarteee · ZX81 Zombot', 'https://smarteee.itch.io/zx81-zombot'],
   spectrumDoom: ['AlColella · Doom – ZX Spectrum', 'https://alcolella.itch.io/doom-zx-spectrum'],
   spectrumDoom128: ['CordySmith · Doom Spectrum 128', 'https://cordysmith.itch.io/doomspectrum128'],
@@ -455,8 +468,75 @@ const doomBySystem = {
   }
 };
 
-for (const [id, doom] of Object.entries(doomBySystem)) {
-  if (itemReferences[id]) itemReferences[id].doom = doom;
+const spectrumWeb = {
+  text:['Only selected sites. With a Spectranet network adapter, the Channels app can display forum discussions. A second computer converts the posts and pictures for the Spectrum.',
+    'Doar pe anumite site-uri. Cu o interfață de rețea Spectranet, aplicația Channels poate afișa discuții de pe forumuri. Un al doilea calculator adaptează mesajele și imaginile pentru Spectrum.'],
+  refs:['channels','channelsDemo']
+};
+
+const webBySystem = {
+  zx81: {
+    text:['Yes, in text only. ZeddyFox can open simple web pages with a ZeddyNet Ethernet interface and more memory than the 16 KB pack in this collection provides.',
+      'Da, doar în mod text. ZeddyFox poate deschide pagini web simple cu o interfață Ethernet ZeddyNet și mai multă memorie decât oferă extensia de 16 KB din colecție.'],
+    refs:['zeddyNet','zeddyFox'], videos:['zeddyVideo']
+  },
+  'zx-spectrum': {
+    text:['Only selected sites, if this is the 48 KB model. A Spectranet adapter and the Channels app let you read forums with help from a second computer that converts the pages.',
+      'Doar pe anumite site-uri, dacă acesta este modelul de 48 KB. Cu interfața Spectranet și aplicația Channels poți citi forumuri cu ajutorul unui al doilea calculator care adaptează paginile.'],
+    refs:spectrumWeb.refs
+  },
+  'zx-spectrum-plus': spectrumWeb,
+  'zx-spectrum-plus-2': spectrumWeb,
+  famicom: {
+    text:['No. In 1988, Japanese families could already check stock prices by modem on the Famicom. A numeric keypad gave them access to a fixed set of services.',
+      'Nu. În 1988, familiile din Japonia puteau deja verifica prețurile acțiunilor pe Famicom cu ajutorul unui modem. O tastatură numerică le dădea acces la o listă fixă de servicii.'],
+    refs:['fcNetwork']
+  },
+  'mega-drive-model-1': {
+    text:['No built-in browser. With a serial connection, the SMDT program lets you chat on IRC or connect to a remote computer via Telnet.',
+      'Nu are browser integrat. Printr-o conexiune serială, programul SMDT îți permite să discuți pe IRC sau să te conectezi la alt calculator prin Telnet.'],
+    refs:['smdt']
+  },
+  c64dtv: {
+    text:['No. The joystick plugs straight into a TV and plays games from its own memory. It comes without a network port or a browser.',
+      'Nu. Joystickul se conectează direct la televizor și rulează jocuri din memoria proprie. Din fabrică nu are port de rețea sau browser.'],
+    refs:['dtvGames']
+  },
+  'thec64-mini': {
+    text:['No browser comes with the Mini. With PCUAE and a compatible network adapter you can connect to bulletin board systems (BBS). Web browsing on the Mini remains unverified.',
+      'Mini nu vine cu un browser. Cu PCUAE și un adaptor de rețea compatibil te poți conecta la sisteme de mesagerie de tip BBS. Navigarea pe web pe acest model rămâne neconfirmată.'],
+    refs:['mini','pcuae']
+  },
+  'playstation-classic': {
+    text:['No. Sony designed the PlayStation Classic for offline play. The standard console has no internet connection or web browser.',
+      'Nu. Sony a conceput PlayStation Classic pentru jocuri offline. În configurația din fabrică, consola nu se poate conecta la internet și nu are browser.'],
+    refs:['psFaq']
+  },
+  'game-and-watch': {
+    text:['Unconfirmed for this reissue. The original Ball had a juggling game and a clock. The “Colour Screen” box gives no evidence of a browser or network connection.',
+      'Neconfirmat pentru această reeditare. Modelul original Ball oferea un joc de jonglerie și un ceas. Inscripția „Colour Screen” de pe cutie nu indică prezența unui browser sau a unei conexiuni la rețea.'],
+    refs:['ballBook']
+  },
+  'game-boy': {
+    text:['Only in a limited way. Sebastian Staacks built a Wi-Fi cartridge that lets you enter a Wikipedia article title and read an extract on the Game Boy. It cannot open arbitrary web addresses.',
+      'Doar în anumite limite. Sebastian Staacks a construit un cartuș Wi-Fi cu care poți introduce titlul unui articol de pe Wikipedia și citi un fragment pe Game Boy. Nu poți deschide orice adresă web.'],
+    refs:['gbWifi'], videos:['gbWifiVideo']
+  },
+  'donkey-kong': {
+    text:['No. The DK-52’s two screens have fixed shapes for the characters, ladders and platforms. They cannot display the changing text and pictures of a web page.',
+      'Nu. Cele două ecrane ale modelului DK-52 au forme fixe pentru personaje, scări și platforme. Nu pot afișa textele și imaginile variate ale unei pagini web.'],
+    refs:['dk52']
+  },
+  wii: {
+    text:['Yes, on a Wii with the Internet Channel installed. Its Opera browser lets you point at links with the Wii Remote. Some modern sites no longer load, and the Wii Shop closed to new downloads in 2019.',
+      'Da, pe un Wii cu Internet Channel instalat. În browserul Opera poți selecta linkuri cu telecomanda Wii. Unele site-uri moderne nu se mai încarcă, iar Wii Shop nu mai oferă descărcări noi din 2019.'],
+    refs:['wiiBrowser','wiiSites'], videos:['wiiBrowserVideo']
+  }
+};
+
+for (const [id, entry] of Object.entries(itemReferences)) {
+  if (doomBySystem[id]) entry.doom = doomBySystem[id];
+  if (webBySystem[id]) entry.web = webBySystem[id];
 }
 
 function renderReferences(entry, specsOpen) {
@@ -466,6 +546,15 @@ function renderReferences(entry, specsOpen) {
     return `<a href="${href}" target="_blank" rel="noopener noreferrer">${prefix}${title}${languageCode ? ` <span class="doc-lang">(${languageCode})</span>` : ''} ${icon('external')}</a>`;
   };
   const sourceList = (ids, prefix = '') => `<ul class="document-links">${ids.map(id => `<li>${sourceLink(id, '', prefix)}</li>`).join('')}</ul>`;
+  const question = (field, heading) => {
+    const answer = entry[field];
+    if (!answer) return '';
+    return `<section class="record-note item-${field}"><h2>${local(heading)}</h2>
+      <p>${local(answer.text)}</p>
+      ${answer.videos ? sourceList(answer.videos, local(['Watch on YouTube · ','Vezi pe YouTube · '])) : ''}
+      ${sourceList(answer.refs)}
+    </section>`;
+  };
   const rows = Object.entries(entry.specs).map(([field, value]) =>
     `<div><dt>${local(specLabels[field])}</dt><dd>${local(value)}</dd></div>`
   ).join('');
@@ -475,11 +564,8 @@ function renderReferences(entry, specsOpen) {
     <p class="reference-label">${local(['Specification sources','Sursele specificațiilor'])}</p>
     ${sourceList(entry.refs)}
   </details>
-  ${entry.doom ? `<section class="record-note item-doom"><h2>${local(['Can it play Doom?','Poate rula Doom?'])}</h2>
-    <p>${local(entry.doom.text)}</p>
-    ${entry.doom.videos ? sourceList(entry.doom.videos, local(['Watch on YouTube · ','Vezi pe YouTube · '])) : ''}
-    ${sourceList(entry.doom.refs)}
-  </section>` : ''}
+  ${question('doom', ['Can it play Doom?','Poate rula Doom?'])}
+  ${question('web', ['Can you browse the web?','Poți naviga pe web?'])}
   <section class="record-note item-price"><h2>${local(['Original retail price','Preț de vânzare la lansare'])}</h2>
     <p>${local(entry.price.text)}</p>
     ${entry.price.refs ? sourceList(entry.price.refs) : ''}
