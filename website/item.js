@@ -32,13 +32,10 @@ function renderItem() {
   const heading = `<p class="record-type">${metadata.join(' · ')}</p><h1>${name}</h1>`;
   record.innerHTML = catalogLink + (hasEmulator ? `<header class="item-heading">${heading}</header>` : '');
   const specsOpen = details.querySelector('.item-specs')?.open;
-  const photoIndex = Number(details.querySelector('.photo-gallery')?.dataset.index || 0);
+  const mediaIndex = Number(details.querySelector('.photo-gallery')?.dataset.index || 0);
   details.innerHTML = `
     <article class="record-main">
-      ${item.photos?.length ? '<div class="record-picture photo-gallery"></div>' : `<figure class="record-picture">
-        ${illustration(item)}
-        <figcaption><span>${t.object} ${number(index)}</span>${t.detail}</figcaption>
-      </figure>`}
+      <div class="record-picture photo-gallery"></div>
       <div class="record-copy">
         ${hasEmulator ? '' : heading}
         <p>${local(item.history)}</p>
@@ -50,7 +47,7 @@ function renderItem() {
         </section>` : ''}
       </div>
     </article>`;
-  if (item.photos?.length) showPhotoGallery(details.querySelector('.photo-gallery'), item, photoIndex);
+  showMediaGallery(details.querySelector('.photo-gallery'), item, mediaIndex);
   recordNav.hidden = false;
   recordNav.setAttribute('aria-label', t.indexLabel);
   recordNav.innerHTML = `

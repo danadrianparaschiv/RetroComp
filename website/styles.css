@@ -202,6 +202,16 @@ dialog::backdrop {background:rgba(11,11,9,.76);backdrop-filter:blur(5px)}
 .document-links a {color:var(--amber);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .document-links .icon {display:inline-block;width:.85em;height:.85em;vertical-align:baseline}
 
+.video-cover,.media-stage:has(iframe) {position:relative;display:block;width:100%;aspect-ratio:4/3;min-height:200px;background:#100f0d;border-radius:3px;padding:0}
+.media-stage iframe {position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:3px}
+.video-thumb {position:relative}
+.video-cover img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.video-cover::after,.video-thumb::after {content:"";position:absolute;inset:0;margin:auto;width:1em;height:1em;box-sizing:border-box;border-left:1em solid var(--ink);border-block:.62em solid transparent;filter:drop-shadow(0 1px 3px #000);font-size:11px}
+.video-cover::before,.video-thumb::before {content:"";position:absolute;inset:0;margin:auto;background:#151513e6;border-radius:50%;width:26px;height:26px}
+.video-cover::before {width:64px;height:64px}
+.video-cover::after {font-size:20px;left:5px}
+.video-cover:hover::after,.video-thumb:hover::after {border-left-color:var(--amber)}
+.photo-caption .source {display:flex;width:fit-content;margin-top:5px}
 .photo-cover {position:relative;width:100%;padding:0;display:block;background:#100f0d;border-radius:3px;cursor:zoom-in}
 .photo-cover img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
 .photo-cover span {position:absolute;bottom:8px;right:8px;background:#151513e8;color:var(--ink);padding:4px 8px;border-radius:3px;font-size:12px}
@@ -209,7 +219,8 @@ dialog::backdrop {background:rgba(11,11,9,.76);backdrop-filter:blur(5px)}
 .photo-thumbs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 8px}
 .photo-thumbs button {padding:2px;border:2px solid transparent;border-radius:3px}
 .photo-thumbs button[aria-pressed=true] {border-color:var(--amber)}
-.photo-thumbs img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-thumbs img:not(.shelf-art) {display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-thumbs .shelf-art {border:0}
 .photo-credit {font-size:12px;color:var(--muted)}
 .photo-viewer {width:min(94vw,1200px);max-height:96svh;margin:auto;padding:8px;background:var(--paper)}
 .photo-close {display:block;margin-left:auto;min-height:40px}
