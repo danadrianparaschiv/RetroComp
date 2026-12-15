@@ -6,6 +6,7 @@ An interactive concept for a black TROFAST display. Select a pictured object or 
 
 ## Working on the display
 
+- Put sales figures in each record’s `sales` field in `item-references.js`. Include the source and state which models, markets and dates the figure covers in both languages. Flag estimates and distinguish shipments from sales. Mark unknown totals explicitly.
 - Edit `catalog.js` to update model histories, references, inventory notes and illustrations. Each pair of translations is ordered English, then Romanian.
 - Edit `item-references.js` for specifications, launch prices, manuals and sources. For each computer or console, use its catalog ID in `doomBySystem`, `webBySystem` and `linuxBySystem` to answer “Can it play Doom?”, “Can you browse the web?” and “Can it run Linux?” in both languages. Cite sources, mention any extra hardware or software, and link relevant demos in `videos`. Identify demonstrations that use emulation or a separate computer.
 - Edit `commercials` in `gallery.js` to set the opening video for each gallery. Use the YouTube ID, English and Romanian captions and an optional `start` in seconds. Describe the actual footage when an original launch spot is unavailable.
@@ -29,7 +30,9 @@ For the first deployment from this layout, select **Settings → Pages → Build
 
 ## Cabinet artwork
 
-ImageGen produced the illustrated compartments. The two PlayStation controllers share a model illustration and the three unidentified Famicom cartridges use the same unlabelled cartridge illustration. Each physical item has its own label and destination.
+Each system uses a square ImageGen illustration in `assets/pixel-art/<id>.webp`. The backgrounds draw on the hardware and its games, from the Spectrum +2 cassette to the Wii Sports tennis court. Keep the top left clear for the number badge.
+
+Accessories use cells from `assets/cabinet-print.webp`. The two PlayStation controllers share a model illustration and the three unidentified Famicom cartridges use the same unlabelled cartridge illustration. Each physical item has its own label and destination.
 
 ## Bilingual text guide
 

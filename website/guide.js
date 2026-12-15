@@ -41,6 +41,7 @@
         const specs = Object.entries(ref.specs).map(([field, value]) => local(specLabels[field]) + ' · ' + local(value));
         choices.push(starter(['What are its specifications?', 'Ce specificații are?'], specs.join('\n'), [item]));
       }
+      if (ref?.sales) choices.push(starter(['How many were sold?', 'Câte unități s-au vândut?'], local(ref.sales.text), [item]));
       return choices;
     }
     const tour = ['zx81', 'famicom', 'thec64-mini'].map(id => exhibits.find(record => record.id === id)).filter(Boolean);

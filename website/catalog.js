@@ -1,7 +1,7 @@
 // artCell indexes the 4 × 4 cabinet illustration, left to right from zero.
 const exhibits = [
   {
-    id: 'zx81', artCell: 0, inventoryId: 'RET-001', name: 'Sinclair ZX81', year: '1981',
+    id: 'zx81', artwork: 'pixel-art/zx81.webp', inventoryId: 'RET-001', name: 'Sinclair ZX81', year: '1981',
     category: ['Home computer', 'Calculator personal'],
     history: [
       'One kilobyte of memory was enough to start writing BASIC on the ZX81. Its flat membrane keyboard and single circuit board fit inside a case small enough to hold in one hand.',
@@ -11,7 +11,7 @@ const exhibits = [
     source: ['Centre for Computing History', 'https://www.computinghistory.org.uk/det/184/sinclair-zx81-issue-one/']
   },
   {
-    id: 'zx-spectrum', artCell: 1, inventoryId: 'RET-002', name: 'Sinclair ZX Spectrum', year: '1982',
+    id: 'zx-spectrum', artwork: 'pixel-art/zx-spectrum.webp', inventoryId: 'RET-002', name: 'Sinclair ZX Spectrum', year: '1982',
     photos: [
       ['front-01', 'Rubber keyboard and rainbow stripe seen from above', 'Tastatura cu taste de cauciuc și dunga multicoloră, văzute de sus'],
       ['front-02', 'Low front view of the Spectrum with its box behind it', 'Spectrum văzut din față, de la nivelul tastaturii, cu ambalajul în spate'],
@@ -29,7 +29,7 @@ const exhibits = [
     source: ['Science Museum Group', 'https://collection.sciencemuseumgroup.org.uk/objects/co62580/sinclair-zx-spectrum-microcomputer-1982-1985']
   },
   {
-    id: 'zx-spectrum-plus', artCell: 2, inventoryId: 'RET-003', name: 'Sinclair ZX Spectrum+', year: '1984',
+    id: 'zx-spectrum-plus', artwork: 'pixel-art/zx-spectrum-plus.webp', inventoryId: 'RET-003', name: 'Sinclair ZX Spectrum+', year: '1984',
     photos: [
       ['front-01', 'Keyboard and rainbow badge seen from above', 'Tastatura și emblema multicoloră văzute de sus'],
       ['front-02', 'Low front view showing the keyboard profile', 'Vedere din față, de la nivelul tastaturii'],
@@ -53,7 +53,7 @@ const exhibits = [
     ]
   },
   {
-    id: 'zx-spectrum-plus-2', artCell: 3, inventoryId: 'RET-004', name: 'Sinclair ZX Spectrum +2', year: '1986',
+    id: 'zx-spectrum-plus-2', artwork: 'pixel-art/zx-spectrum-plus-2.webp', inventoryId: 'RET-004', name: 'Sinclair ZX Spectrum +2', year: '1986',
     photos: [
       ['front-03', 'Front view of the grey Spectrum +2', 'Vedere din față a modelului Spectrum +2 gri'],
       ['front-01', 'Keyboard and cassette deck seen from above', 'Tastatura și casetofonul văzute de sus'],
@@ -73,7 +73,7 @@ const exhibits = [
     ]
   },
   {
-    id: 'famicom', artCell: 4, inventoryId: 'RET-005', name: 'Nintendo Family Computer (Famicom)', year: '1983',
+    id: 'famicom', artwork: 'pixel-art/famicom.webp', inventoryId: 'RET-005', name: 'Nintendo Family Computer (Famicom)', year: '1983',
     photos: [
       ['front-03', 'Famicom with its two wired controllers laid out on either side', 'Famicom cu cele două controlere cu fir așezate de o parte și de alta'],
       ['front-01', 'Console with the controllers docked along the sides', 'Consola cu ambele controlere în suporturile laterale'],
@@ -91,7 +91,7 @@ const exhibits = [
     source: ['Nintendo', 'https://www.nintendo.co.jp/corporate/en/history/index.html']
   },
   {
-    id: 'mega-drive-model-1', artCell: 5, inventoryId: 'RET-006', name: 'Sega Mega Drive Model 1', year: '1990',
+    id: 'mega-drive-model-1', artwork: 'pixel-art/mega-drive-model-1.webp', inventoryId: 'RET-006', name: 'Sega Mega Drive Model 1', year: '1990',
     category: ['Game console', 'Consolă de jocuri'],
     history: [
       'Sega launched its 16-bit Mega Drive in Japan in 1988. The European version arrived in 1990 and used a Motorola 68000 processor.',
@@ -100,7 +100,7 @@ const exhibits = [
     note: ['This European Model 1 was purchased on 16 November 2026.', 'Acest exemplar european Model 1 a fost cumpărat la 16 noiembrie 2026.']
   },
   {
-    id: 'c64dtv', artCell: 6, inventoryId: 'RET-007', name: 'Commodore 64 Direct-to-TV (C64DTV)', year: '2004',
+    id: 'c64dtv', artwork: 'pixel-art/c64dtv.webp', inventoryId: 'RET-007', name: 'Commodore 64 Direct-to-TV (C64DTV)', year: '2004',
     photos: [
       ['front', 'C64DTV joystick with two red fire buttons and the C64 badge', 'Joystickul C64DTV cu cele două butoane roșii de foc și sigla C64'],
       ['tv-connection', 'Joystick connected to the front of a CRT television with yellow and white plugs', 'Joystickul conectat la mufele frontale ale unui televizor cu tub catodic prin fișele galbenă și albă'],
@@ -115,7 +115,7 @@ const exhibits = [
     ]
   },
   {
-    id: 'thec64-mini', artCell: 7, inventoryId: 'RET-008', name: 'THEC64 Mini', year: '2018',
+    id: 'thec64-mini', artwork: 'pixel-art/thec64-mini.webp', inventoryId: 'RET-008', name: 'THEC64 Mini', year: '2018',
     category: ['Modern recreation', 'Recreare modernă'],
     history: [
       'At half the size of the Commodore 64, this miniature brings 64 games to an HDMI display. You can also plug in a USB keyboard, open BASIC and write a program of your own.',
@@ -125,7 +125,7 @@ const exhibits = [
     source: ['Retro Games Ltd.', 'https://retrogames.biz/products/thec64-mini/']
   },
   {
-    id: 'playstation-classic', artCell: 8, inventoryId: 'RET-009', name: 'Sony PlayStation Classic', year: '2018',
+    id: 'playstation-classic', artwork: 'pixel-art/playstation-classic.webp', inventoryId: 'RET-009', name: 'Sony PlayStation Classic', year: '2018',
     category: ['Modern recreation', 'Recreare modernă'],
     history: [
       'Sony shrank the silhouette of its first PlayStation for this 2018 edition. There are 20 games inside the console, ready to play without reaching for a disc.',
@@ -135,7 +135,7 @@ const exhibits = [
     source: ['Sony Interactive Entertainment', 'https://sonyinteractive.com/en/press-releases/2018/sony-interactive-entertainment-announces-playstationclassic-available-globally-from-december-3/']
   },
   {
-    id: 'game-and-watch', artCell: 9, inventoryId: 'RET-010', name: 'Game & Watch: Ball', year: null,
+    id: 'game-and-watch', artwork: 'pixel-art/game-and-watch.webp', inventoryId: 'RET-010', name: 'Game & Watch: Ball', year: null,
     category: ['Handheld reissue', 'Reeditare de joc portabil'],
     history: [
       'Nintendo began selling Game & Watch in 1980. These pocket-sized games used an LCD with figures built into the display. Each new game could have its own cast of characters and its own layout of buttons.',
@@ -145,7 +145,7 @@ const exhibits = [
     source: ['Nintendo', 'https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html']
   },
   {
-    id: 'game-boy', artwork: 'game-boy.webp', inventoryId: 'RET-011', name: 'Nintendo Game Boy (DMG-01)', year: '1989',
+    id: 'game-boy', artwork: 'pixel-art/game-boy.webp', inventoryId: 'RET-011', name: 'Nintendo Game Boy (DMG-01)', year: '1989',
     category: ['Handheld console', 'Consolă portabilă'],
     history: [
       'The original Game Boy let players swap games by sliding a cartridge into the back. With a Game Link cable, two players could connect their handhelds for a head-to-head game of Tetris, each with a separate screen.',
@@ -154,7 +154,7 @@ const exhibits = [
     source: ['Nintendo', 'https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy/Game-Boy-627031.html']
   },
   {
-    id: 'donkey-kong', artwork: 'donkey-kong.webp', inventoryId: 'RET-012', name: 'Nintendo Game & Watch: Donkey Kong', year: '1982',
+    id: 'donkey-kong', artwork: 'pixel-art/donkey-kong.webp', inventoryId: 'RET-012', name: 'Nintendo Game & Watch: Donkey Kong', year: '1982',
     category: ['Handheld electronic game', 'Joc electronic portabil'],
     history: [
       'The climb through Donkey Kong’s construction site starts on the lower screen and continues on the upper one. Nintendo designed a flat, cross-shaped directional pad for the folding case. A year later, the same idea appeared on the Famicom controller.',
@@ -164,7 +164,7 @@ const exhibits = [
     source: ['Nintendo · Iwata Asks', 'https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4/']
   },
   {
-    id: 'wii', artwork: 'wii.webp', inventoryId: 'RET-013', name: 'Nintendo Wii', year: '2006',
+    id: 'wii', artwork: 'pixel-art/wii.webp', inventoryId: 'RET-013', name: 'Nintendo Wii', year: '2006',
     category: ['Game console', 'Consolă de jocuri'],
     history: [
       'In Wii Sports bowling, you held the Wii Remote like a bowling ball, swung your arm and released a button to let the ball go. That familiar gesture showed how Nintendo’s 2006 console could turn a living room into a bowling alley.',

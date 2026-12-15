@@ -23,7 +23,7 @@ function catalogue(language) {
       id: item.id, name: local(item.name), category: local(item.category), year: item.year,
       system: item.system, history: local(item.history), specimen: local(item.note),
       specifications: Object.fromEntries(Object.entries(ref?.specs ?? {}).map(([key, value]) => [key, local(value)])),
-      launchPrice: local(ref?.price?.text), referenceNote: local(ref?.note),
+      launchPrice: local(ref?.price?.text), unitsSold: local(ref?.sales?.text), referenceNote: local(ref?.note),
       manuals: ref?.manuals.map(([id, lang]) => [references.sources[id][0], lang]),
       photographs: item.photos?.map(photo => photo[language === 'ro' ? 2 : 1])
     };

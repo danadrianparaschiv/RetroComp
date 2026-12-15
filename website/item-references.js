@@ -1,5 +1,17 @@
 // Original manuals keep their published titles. Labels, scope notes and descriptive values are bilingual.
 const sources = {
+  zxSales: ['Centre for Computing History · ZX81', 'https://www.computinghistory.org.uk/det/184/Sinclair-ZX81/'],
+  sinclairSales: ['Sinclair Bulletin · 7 (1984), PDF', 'https://www.sinclairql.net/downloads/The_Rodney_Papers_A_Sinclair_Story-SCN07-0792-0300dpi-col-ReadIRIS-SQPP.pdf#page=73'],
+  spectrumSales: ['Wireframe · 56 (2021), PDF', 'https://www.mclibre.org/descargar/docs/revistas/wireframe/wireframe-56-en-202111.pdf#page=30'],
+  plus2Sales: ['CRASH · 50 (1988)', 'https://crashonline.org.uk/50/sinchist.htm'],
+  nintendoSales: ['Nintendo · Dedicated Video Game Sales Units', 'https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html'],
+  famicomSales: ['Nintendo · Consolidated Sales Transition by Region (PDF)', 'https://www.nintendo.co.jp/ir/library/historical_data/pdf/consolidated_sales_e1506.pdf#page=2'],
+  mdSales: ['METI · Japanese console history (PDF)', 'https://www.meti.go.jp/meti_lib/report/2022FY/060454.pdf#page=187'],
+  dtvSales: ['Commodore Free · 10 (PDF)', 'https://commodorefree.com/legacy/magazine/vol1/issue10.pdf#page=7'],
+  miniSales: ['Generation Amiga · Retro Games sales estimates', 'https://www.generationamiga.com/2026/06/13/mike-battilanas-quiet-game-how-cloanto-became-the-underdog-power-in-retro-computing/'],
+  psSales: ['PlayStation LifeStyle · Media Create (2018)', 'https://www.playstationlifestyle.net/2018/12/15/playstation-classic-sales-week-1-japan/'],
+  dkSales: ['David Epstein · Range, p. 196', 'https://books.google.com/books?id=oEGCDwAAQBAJ&pg=PT196'],
+  watchSales: ['Kopenguin · Game & Watch', 'https://kopenguin.com/post-66878/'],
   linuxArch: ['Linux · CPU architectures', 'https://github.com/torvalds/linux/tree/master/arch'],
   fuzix: ['FUZIX · Sinclair ZX Spectrum 128K / +2', 'https://github.com/EtchedPixels/FUZIX/blob/master/docs/Platforms.md#sinclair-zx-spectrum-128k--2-with-divide-or-divmmc--zx-uno'],
   nes86: ['decrazyo · NES86', 'https://github.com/decrazyo/nes86'],
@@ -121,7 +133,17 @@ const famicomControllerPrice = {
     'Inclus cu Famicom. În Japonia, în iulie 1983, consola cu ambele controlere atașate costa 14.800 de yeni.'],
   refs:['famicomPrice','famicom']
 };
+const famicomControllerSales = {
+  text:['Nintendo supplied two wired controllers with each HVC-001. No separate sales figure is available for this controller.',
+    'Nintendo livra câte două controlere cu fir împreună cu fiecare HVC-001. Nu avem o cifră separată pentru acest controler.'],
+  refs:['famicom']
+};
 const psController = {
+  sales: {
+    text:['Two controllers came with each PlayStation Classic. No separate controller sales figure is available.',
+      'Fiecare PlayStation Classic includea două controlere. Nu avem o cifră separată pentru vânzările de controlere.'],
+    refs:['psFaq']
+  },
   price: {
     text:['Included with the PlayStation Classic. In December 2018, the console and both controllers cost US$99.99 in the United States.',
       'Inclus cu PlayStation Classic. În decembrie 2018, pachetul de lansare din SUA costa 99,99 USD și includea două controlere.'],
@@ -138,6 +160,10 @@ const psController = {
     'Manualul consolei prezintă ambele controlere incluse, butoanele și conectarea pentru doi jucători.']
 };
 const famicomCart = {
+  sales: {
+    text:['Unknown until the game title and edition are identified.',
+      'Număr necunoscut până la identificarea titlului și a ediției jocului.']
+  },
   price: {
     text:['Unknown. The game title and edition are needed to match this cartridge to an original retail listing.',
       'Necunoscut. Pentru a găsi prețul dintr-un catalog al epocii, trebuie identificate titlul jocului și ediția cartușului.']
@@ -154,6 +180,11 @@ const famicomCart = {
 
 const itemReferences = {
   zx81: {
+    sales: {
+      text:['Over 1.5 million ZX81 computers worldwide.',
+        'Peste 1,5 milioane de calculatoare ZX81 în întreaga lume.'],
+      refs:['zxSales']
+    },
     price: {
       text:['£69.95 ready-built or £49.95 as a kit in the UK in March 1981. The assembled machine included a mains adaptor. For the kit, it cost £8.95 extra.',
         'În martie 1981, în Regatul Unit, ZX81 costa 69,95 £ gata asamblat sau 49,95 £ sub formă de kit. Alimentatorul era inclus cu modelul asamblat și costa încă 8,95 £ pentru kit.'],
@@ -168,6 +199,10 @@ const itemReferences = {
     }, refs:['zx81','zx81Book'], manuals:[['zx81Book','EN']]
   },
   'zx81-ram': {
+    sales: {
+      text:['Unknown. The manufacturer of this 16 KB expansion is still unconfirmed.',
+        'Număr necunoscut. Producătorul acestei extensii de 16 KB rămâne neconfirmat.']
+    },
     price: {
       text:['£49.95 including VAT for Sinclair’s official 16 KB pack at the UK launch of the ZX81 in March 1981. The maker of this collection item is unconfirmed.',
         'La lansarea ZX81 în Regatul Unit, în martie 1981, modulul oficial Sinclair de 16 KB costa 49,95 £ cu TVA inclus. Producătorul exemplarului din colecție rămâne neconfirmat.'],
@@ -182,6 +217,11 @@ const itemReferences = {
       'Fișa Sinclair explică instalarea modulului de 16 KB și verificarea capacității. Producătorul acestui exemplar rămâne neconfirmat.']
   },
   'zx-spectrum': {
+    sales: {
+      text:['The original ZX Spectrum reached one million sales by summer 1984. Across all models, the Spectrum family sold about 5 million worldwide.',
+        'Vânzările primului ZX Spectrum au atins pragul de un milion până în vara anului 1984. Întreaga gamă Spectrum a ajuns la aproximativ 5 milioane de unități în lume.'],
+      refs:['sinclairSales','spectrumSales']
+    },
     price: {
       text:['£125 for 16 KB or £175 for 48 KB at the UK launch in April 1982. The collection unit is provisionally identified as the 48 KB model.',
         'În aprilie 1982, în Regatul Unit, modelul de 16 KB costa 125 £, iar cel de 48 KB costa 175 £. Exemplarul din colecție este identificat provizoriu ca model de 48 KB.'],
@@ -196,6 +236,11 @@ const itemReferences = {
     }, refs:['spectrum','spectrumBook'], manuals:[['spectrumBook','EN']]
   },
   'zx-spectrum-plus': {
+    sales: {
+      text:['Around 5 million worldwide across the ZX Spectrum family. A separate total for the Spectrum+ is unavailable.',
+        'Aproximativ 5 milioane de unități în întreaga lume pentru toată gama ZX Spectrum. Nu avem o cifră separată pentru Spectrum+.'],
+      refs:['spectrumSales']
+    },
     price: {
       text:['£179.95 for the complete 48 KB computer in the UK in October 1984.',
         'În octombrie 1984, în Regatul Unit, calculatorul complet cu 48 KB costa 179,95 £.'],
@@ -210,6 +255,11 @@ const itemReferences = {
     }, refs:['plusBook','spectrum'], manuals:[['plusBook','EN']]
   },
   'zx-spectrum-plus-2': {
+    sales: {
+      text:['250,000 in the first year, according to CRASH. This figure covers the original +2.',
+        '250.000 de unități în primul an, potrivit revistei CRASH. Cifra se referă la primul model +2.'],
+      refs:['plus2Sales']
+    },
     price: {
       text:['£149 in the UK in 1986 for the original grey 128 KB model with its built-in cassette deck.',
         'În 1986, în Regatul Unit, modelul original gri, cu 128 KB de memorie și casetofon integrat, costa 149 £.'],
@@ -226,6 +276,11 @@ const itemReferences = {
     }, refs:['plus2','plus2Book'], manuals:[['plus2Book','EN']]
   },
   famicom: {
+    sales: {
+      text:['19.35 million in Japan. Nintendo reports 61.91 million worldwide for the Famicom and NES combined, including Japan.',
+        '19,35 milioane în Japonia. Nintendo raportează în total 61,91 milioane de console Famicom și NES în întreaga lume, inclusiv în Japonia.'],
+      refs:['famicomSales']
+    },
     price: {
       text:['¥14,800 was Nintendo’s suggested price in Japan on 15 July 1983. The set included both controllers.',
         'La lansarea din Japonia, pe 15 iulie 1983, Nintendo recomanda un preț de 14.800 de yeni pentru consola cu ambele controlere.'],
@@ -242,6 +297,11 @@ const itemReferences = {
     }, refs:['famicom','famicomCpu','famicomBook'], manuals:famicomGuide
   },
   'mega-drive-model-1': {
+    sales: {
+      text:['30.75 million worldwide across the Mega Drive and Genesis range. The figure includes multiple models and regions.',
+        '30,75 milioane de console Mega Drive și Genesis în întreaga lume. Cifra include mai multe modele și regiuni.'],
+      refs:['mdSales']
+    },
     price: {
       text:['£189.99 for the UK PAL console in 1990. Special Reserve advertised the launch bundle with Altered Beast and offered a second controller free.',
         'În 1990, consola PAL costa 189,99 £ în Regatul Unit. La lansare, magazinul Special Reserve oferea pachetul cu Altered Beast și un al doilea controler gratuit.'],
@@ -259,6 +319,11 @@ const itemReferences = {
     }, refs:['mega','megaBook'], manuals:[['megaBook','EN / DE / FR / IT / NL']]
   },
   c64dtv: {
+    sales: {
+      text:['Over 200,000 through US shopping channel QVC between Thanksgiving and Christmas 2004, according to Commodore Free.',
+        'Peste 200.000 de unități prin canalul american de teleshopping QVC între Ziua Recunoștinței și Crăciunul din 2004, potrivit revistei Commodore Free.'],
+      refs:['dtvSales']
+    },
     price: {
       text:['US$30 for one joystick at QVC in December 2004, shortly after the US launch. The launch-day offer and this unit’s regional edition remain unconfirmed.',
         'În decembrie 2004, la scurt timp după lansarea în SUA, QVC vindea un joystick cu 30 USD. Prețul din ziua lansării și ediția regională a exemplarului din colecție rămân neconfirmate.'],
@@ -277,6 +342,11 @@ const itemReferences = {
       'Ediția britanică Toy:Lobster din 2005 prezintă conectarea, comenzile și jocurile. Ediția regională a joystickului din colecție este neconfirmată.']
   },
   'thec64-mini': {
+    sales: {
+      text:['More than 250,000 from launch in 2018 through November 2023, according to a Generation Amiga estimate.',
+        'Peste 250.000 de unități de la lansarea din 2018 până în noiembrie 2023, conform estimării publicației Generation Amiga.'],
+      refs:['miniSales']
+    },
     price: {
       text:['€79.99 in Germany on 29 March 2018, including one USB joystick.',
         'La lansarea din Germania, pe 29 martie 2018, prețul era de 79,99 € și includea un joystick USB.'],
@@ -293,6 +363,11 @@ const itemReferences = {
     }, refs:['mini','miniBook','miniBoard'], manuals:miniGuide
   },
   'thec64-mini-joystick': {
+    sales: {
+      text:['One joystick came with each THEC64 Mini. Separate sales of extra joysticks are unknown.',
+        'Fiecare consolă THEC64 Mini includea un joystick. Nu se cunoaște numărul de joystickuri vândute separat.'],
+      refs:['mini','miniJoystickPrice']
+    },
     price: {
       text:['One joystick came with THEC64 Mini. A Finnish launch-period review in 2018 quoted €30 for a second joystick.',
         'Un joystick era inclus cu THEC64 Mini. O recenzie finlandeză din perioada lansării, în 2018, indica un preț de 30 € pentru al doilea joystick.'],
@@ -307,6 +382,11 @@ const itemReferences = {
     note:['See “THEC64 Joystick” for the button layout and menu controls.','Secțiunea „THEC64 Joystick” prezintă dispunerea butoanelor și comenzile meniului.']
   },
   'playstation-classic': {
+    sales: {
+      text:['About 120,000 in Japan during launch week in December 2018, according to Media Create.',
+        'Aproximativ 120.000 de unități în Japonia în săptămâna lansării din decembrie 2018, potrivit Media Create.'],
+      refs:['psSales']
+    },
     price: {
       text:['US$99.99 in the United States and CA$129.99 in Canada on 3 December 2018, including two controllers.',
         'La lansarea din 3 decembrie 2018, consola cu două controlere costa 99,99 USD în Statele Unite și 129,99 CAD în Canada.'],
@@ -322,6 +402,11 @@ const itemReferences = {
     }, refs:['psBook','ps','psBoard'], manuals:psGuides
   },
   'game-and-watch': {
+    sales: {
+      text:['Unknown for this “Colour Screen” reissue. For comparison, about 250,000 units of the original 1980 Ball shipped worldwide.',
+        'Număr necunoscut pentru această reeditare „Colour Screen”. Ca reper, Nintendo a livrat aproximativ 250.000 de exemplare ale modelului original Ball din 1980 în întreaga lume.'],
+      refs:['watchSales']
+    },
     price: {
       text:['Unknown for this Ball reissue. The “Colour Screen” box has yet to be matched to a manufacturer and edition.',
         'Necunoscut pentru această reeditare Ball. Producătorul și ediția cutiei cu inscripția „Colour Screen” rămân de identificat.']
@@ -336,6 +421,11 @@ const itemReferences = {
       'Manual de referință pentru modelul original Nintendo AC-01. Inscripția „Colour Screen” nu identifică suficient această reeditare pentru a-i atribui un manual propriu.']
   },
   'game-boy': {
+    sales: {
+      text:['118.69 million worldwide for the Game Boy family, including Game Boy Color. Nintendo groups the original DMG-01 with the other models.',
+        '118,69 milioane de unități în întreaga lume pentru gama Game Boy, inclusiv Game Boy Color. Nintendo include modelul original DMG-01 în acest total.'],
+      refs:['nintendoSales']
+    },
     price: {
       text:['Nintendo launched the Game Boy in Japan on 21 April 1989 at ¥12,500.',
         'Nintendo a lansat consola Game Boy în Japonia pe 21 aprilie 1989, la prețul de 12.500 de yeni.'],
@@ -355,6 +445,11 @@ const itemReferences = {
     }, refs:['gameBoy','gameBoyHardware','gameBoyBook'], manuals:[['gameBoyBook','EN']]
   },
   'donkey-kong': {
+    sales: {
+      text:['Around 8 million worldwide for the 1982 Donkey Kong Game & Watch (DK-52).',
+        'Aproximativ 8 milioane de exemplare în întreaga lume pentru Donkey Kong din seria Game & Watch (DK-52, 1982).'],
+      refs:['dkSales','watchSales']
+    },
     price: {
       text:['The Multi Screen edition of Donkey Kong launched in Japan on 3 June 1982 at ¥6,000.',
         'Ediția Multi Screen a jocului Donkey Kong a apărut în Japonia pe 3 iunie 1982, la prețul de 6.000 de yeni.'],
@@ -371,6 +466,11 @@ const itemReferences = {
     }, refs:['dk52','dk52Archive','dk52Book'], manuals:[['dk52Book','EN']]
   },
   wii: {
+    sales: {
+      text:['101.63 million Wii consoles worldwide across all models. Nintendo counts the Wii U separately.',
+        '101,63 milioane de console Wii în întreaga lume, incluzând toate modelele. Nintendo raportează separat vânzările Wii U.'],
+      refs:['nintendoSales']
+    },
     price: {
       text:['Nintendo launched the Wii in Japan on 2 December 2006 at ¥25,000, including tax.',
         'Nintendo a lansat consola Wii în Japonia pe 2 decembrie 2006, la prețul de 25.000 de yeni, cu taxe incluse.'],
@@ -393,6 +493,7 @@ const itemReferences = {
     }, refs:['wii','wiiSpecs','wiiHardware','wiiSetup','wiiChannels'], manuals:[['wiiSetup','EN'],['wiiChannels','EN']]
   },
   'famicom-controller-1': {
+    sales: famicomControllerSales,
     price: famicomControllerPrice,
     specs: {
       model:'Nintendo · Controller I', host:'Family Computer HVC-001', player:'1',
@@ -401,6 +502,7 @@ const itemReferences = {
     note:['See the Controller I diagram in the console manual.','Vezi schema controlerului I din manualul consolei.']
   },
   'famicom-controller-2': {
+    sales: famicomControllerSales,
     price: famicomControllerPrice,
     specs: {
       model:'Nintendo · Controller II', host:'Family Computer HVC-001', player:'2',
@@ -655,6 +757,10 @@ function renderReferences(entry, specsOpen) {
   <section class="record-note item-price"><h2>${local(['Original retail price','Preț de vânzare la lansare'])}</h2>
     <p>${local(entry.price.text)}</p>
     ${entry.price.refs ? sourceList(entry.price.refs) : ''}
+  </section>
+  <section class="record-note item-sales"><h2>${local(['Units sold','Unități vândute'])}</h2>
+    <p>${local(entry.sales.text)}</p>
+    ${entry.sales.refs ? sourceList(entry.sales.refs) : ''}
   </section>
   <section class="record-note item-manual"><h2>${local(['Manual','Manual'])}</h2>
     ${entry.note ? `<p>${local(entry.note)}</p>` : ''}

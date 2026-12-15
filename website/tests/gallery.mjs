@@ -13,6 +13,13 @@ const { exhibits, gallery } = runInNewContext([
   } })`
 ].join('\n'));
 
+test('Each cabinet system has its own pixel illustration', () => {
+  for (const item of exhibits.filter(item => !item.system)) {
+    assert.equal(item.artwork, 'pixel-art/' + item.id + '.webp');
+    assert.ok(existsSync(new URL('../assets/' + item.artwork, import.meta.url)), item.id);
+  }
+});
+
 test('Gallery order is video, localized print ad, then original photos or illustration', () => {
   for (const item of exhibits) {
     const [video, print, ...images] = gallery(item, 'en');

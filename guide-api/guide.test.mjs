@@ -36,6 +36,7 @@ test('item follow-up uses website specimen notes, prices and specs in Romanian',
   assert.deepEqual(JSON.parse(request.input), { ...sample, history });
   assert.match(request.instructions, /Modulul figurează în inventar cu o capacitate de 16 KB/);
   assert.match(request.instructions, /49,95 £/);
+  assert.match(request.instructions, /101,63 milioane de console Wii/);
   assert.match(request.instructions, /Microfon încorporat/);
   assert.equal(response.headers.get('access-control-allow-origin'), origin);
 });
@@ -46,6 +47,7 @@ test('cabinet questions have the entire current catalog and no selected item', a
   assert.equal(JSON.parse(calls[0].input).item, null);
   assert.match(calls[0].instructions, /famicom-cartridge-3/);
   assert.match(calls[0].instructions, /The pack is recorded as 16 KB/);
+  assert.match(calls[0].instructions, /101\.63 million Wii consoles/);
 });
 
 test('rejects invalid items, history, size, language and origins before a provider call', async t => {

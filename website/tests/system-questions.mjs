@@ -14,6 +14,24 @@ const { exhibits, itemReferences, sources, render } = runInNewContext([
   } })`
 ].join('\n'));
 
+test('Each record shows localized sales with sources for reported figures', () => {
+  for (const { id, system } of exhibits) {
+    const entry = itemReferences[id];
+    const { text, refs = [] } = entry.sales;
+    assert.notEqual(text[0], text[1], id);
+    if (!system) assert.ok(refs.length, id);
+    for (const [i, lang] of ['en', 'ro'].entries()) {
+      const section = render(entry, lang).split('class="record-note item-sales"')[1]?.split('</section>')[0];
+      assert.ok(section?.includes(i ? 'Unități vândute' : 'Units sold'), id);
+      assert.ok(text[i].trim() && section.includes(text[i]), id);
+      if (!refs.length) assert.ok(text[i].startsWith(i ? 'Număr necunoscut' : 'Unknown'), id);
+      for (const ref of refs) {
+        assert.ok(section.includes(`href="${sources[ref][1]}"`), id);
+      }
+    }
+  }
+});
+
 const questions = {
   doom: {
     headings: ['Can it play Doom?', 'Poate rula Doom?'],
